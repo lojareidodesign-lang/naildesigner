@@ -159,10 +159,6 @@ export default function LandingPage() {
               ✨ O que vai no kit
             </h2>
 
-            <div className="flex items-center justify-center gap-4 text-xl md:text-2xl font-bold mb-12">
-              <span className="line-through text-gray-400">De R$ 197,00</span>
-              <span className="text-[#ff2e88]">Por apenas R$ 27,90</span>
-            </div>
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
