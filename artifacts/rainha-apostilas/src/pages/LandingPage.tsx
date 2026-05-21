@@ -161,33 +161,50 @@ export default function LandingPage() {
 
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
             {[
-              "Apostila Gel Moldado",
-              "Apostila Fibra de Vidro",
-              "Apostila Forms F1",
-              "Apostila Gel na Tips",
-              "Apostila Banho de Gel",
-            ].map((title, i) => (
+              { title: "Gel Moldado", sub: "Técnicas profissionais passo a passo", num: "01" },
+              { title: "Fibra de Vidro", sub: "Técnicas profissionais passo a passo", num: "02" },
+              { title: "Forms F1", sub: "Técnicas profissionais passo a passo", num: "03" },
+              { title: "Gel na Tips", sub: "Técnicas profissionais passo a passo", num: "04" },
+              { title: "Banho de Gel", sub: "Técnicas profissionais passo a passo", num: "05" },
+            ].map((item, i) => (
               <motion.div
                 key={i}
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
                 variants={{
-                  hidden: { opacity: 0, y: 20 },
-                  visible: {
-                    opacity: 1,
-                    y: 0,
-                    transition: { delay: i * 0.1 },
-                  },
+                  hidden: { opacity: 0, y: 30 },
+                  visible: { opacity: 1, y: 0, transition: { delay: i * 0.08, duration: 0.5 } },
                 }}
-                className="group relative bg-[#fff0f5] p-6 rounded-2xl border border-[#e8b4bc] hover:border-[#ff2e88] hover:shadow-[0_10px_30px_rgba(255,46,136,0.15)] transition-all duration-300 hover:-translate-y-2 flex flex-col items-center text-center"
+                className="group relative overflow-hidden rounded-2xl cursor-default"
               >
-                <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm mb-4 group-hover:bg-[#ff2e88] transition-colors">
-                  <CheckCircle2 className="w-6 h-6 text-[#ff2e88] group-hover:text-white transition-colors" />
+                {/* Card gradient background */}
+                <div className="absolute inset-0 bg-gradient-to-br from-white via-[#fff0f7] to-[#ffe0ef] group-hover:from-[#fff0f7] group-hover:to-[#ffd0e8] transition-all duration-500" />
+                {/* Glow on hover */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_top_right,rgba(255,46,136,0.15),transparent_70%)]" />
+                {/* Pink accent bar */}
+                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] rounded-t-2xl" />
+
+                <div className="relative p-6 flex items-center gap-5 border border-[#f0c0d8] group-hover:border-[#ff2e88]/40 rounded-2xl transition-colors duration-300 shadow-[0_4px_24px_rgba(255,46,136,0.06)] group-hover:shadow-[0_8px_40px_rgba(255,46,136,0.18)]">
+                  {/* Number badge */}
+                  <div className="flex-none w-14 h-14 rounded-xl bg-gradient-to-br from-[#ff6b9d] to-[#ff2e88] flex items-center justify-center shadow-[0_4px_16px_rgba(255,46,136,0.4)] group-hover:shadow-[0_6px_24px_rgba(255,46,136,0.6)] transition-shadow duration-300">
+                    <span className="text-white font-black text-lg leading-none">{item.num}</span>
+                  </div>
+                  {/* Text */}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-[#ff2e88]/70 mb-0.5">Apostila</p>
+                    <h3 className="font-black text-gray-900 text-lg leading-tight group-hover:text-[#c1005b] transition-colors duration-300">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-gray-400 mt-1 leading-snug">{item.sub}</p>
+                  </div>
+                  {/* Check icon */}
+                  <div className="flex-none w-8 h-8 rounded-full bg-white border-2 border-[#ff2e88]/20 group-hover:border-[#ff2e88] group-hover:bg-[#ff2e88] flex items-center justify-center transition-all duration-300 shadow-sm">
+                    <CheckCircle2 className="w-4 h-4 text-[#ff2e88] group-hover:text-white transition-colors duration-300" />
+                  </div>
                 </div>
-                <h3 className="font-semibold text-gray-900">{title}</h3>
               </motion.div>
             ))}
           </div>
