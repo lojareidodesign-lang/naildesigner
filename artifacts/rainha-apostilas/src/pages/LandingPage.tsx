@@ -21,6 +21,12 @@ import heroImg from "@assets/01_1779399807280.png";
 
 import img03 from "@assets/03_1779399095021.jpg";
 import img04 from "@assets/04_1779399095022.jpg";
+import post01 from "@assets/05_1779401448333.jpg";
+import post02 from "@assets/09_1779401448334.jpg";
+import post03 from "@assets/19_1779401448335.jpg";
+import post04 from "@assets/28_1779401448335.jpg";
+import post05 from "@assets/33_1779401448336.jpg";
+import post06 from "@assets/221_1779401448337.jpg";
 
 export default function LandingPage() {
   const [timeLeft, setTimeLeft] = useState(15 * 60);
@@ -414,7 +420,7 @@ export default function LandingPage() {
                 name: "Juliana Martins",
                 avatar: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&crop=face",
                 location: "São Paulo, SP",
-                postImg: heroImg,
+                postImg: post01,
                 comment: "Gente… minhas alunas ficaram APAIXONADAS! 😭💅 As apostilas deixaram meu curso com cara de PREMIUM! Super completas, lindas e muito fáceis de editar. Vale cada centavo! 💖",
                 likes: 1247,
                 comments: 83,
@@ -425,7 +431,7 @@ export default function LandingPage() {
                 name: "Camila Souza",
                 avatar: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=80&h=80&fit=crop&crop=face",
                 location: "Belo Horizonte, MG",
-                postImg: img03,
+                postImg: post02,
                 comment: "Eu economizei HORAS criando material! 🕐 É só editar no Canva e fica tudo pronto, com a minha cara e super profissional! Minhas alunas amam e eu também! 🥰✨",
                 likes: 892,
                 comments: 61,
@@ -436,7 +442,7 @@ export default function LandingPage() {
                 name: "Fernanda Almeida",
                 avatar: "https://images.unsplash.com/photo-1589156229687-496a31ad1d1f?w=80&h=80&fit=crop&crop=face",
                 location: "Rio de Janeiro, RJ",
-                postImg: img04,
+                postImg: post03,
                 comment: "Melhor investimento que fiz pro meu curso! As apostilas são lindas, completas e 100% editáveis. Minhas alunas valorizam muito mais o material e meu curso ficou OUTRO NÍVEL! 🎉💖",
                 likes: 2561,
                 comments: 142,
@@ -565,7 +571,7 @@ export default function LandingPage() {
                 name: "Amanda Costa",
                 avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face",
                 location: "Curitiba, PR",
-                postImg: heroImg,
+                postImg: post04,
                 comment: "Menina eu tô apaixonada nessas apostilas 😭 Parecem material de curso caro demais! Compra sem medo gente, vale cada centavo! 💅",
                 likes: 743,
                 comments: 38,
@@ -576,7 +582,7 @@ export default function LandingPage() {
                 name: "Bianca Lima",
                 avatar: "https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?w=80&h=80&fit=crop&crop=face",
                 location: "Fortaleza, CE",
-                postImg: img03,
+                postImg: post05,
                 comment: "Minhas clientes começaram me valorizar muito mais. 💕 Todo mundo elogiou o material! Recomendo demais pra quem é instrutora! ⭐",
                 likes: 512,
                 comments: 29,
@@ -587,7 +593,7 @@ export default function LandingPage() {
                 name: "Larissa Santos",
                 avatar: "https://images.unsplash.com/photo-1558203728-00f45181dd84?w=80&h=80&fit=crop&crop=face",
                 location: "Porto Alegre, RS",
-                postImg: img04,
+                postImg: post06,
                 comment: "Tudo editável e muito fácil de mexer. Em 10 minutos já deixei com a minha cara! 🎨✨ Amei demais esse kit!",
                 likes: 631,
                 comments: 45,
