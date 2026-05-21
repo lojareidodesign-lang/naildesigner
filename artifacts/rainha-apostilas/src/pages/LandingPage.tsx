@@ -212,40 +212,66 @@ export default function LandingPage() {
       </section>
 
       {/* 4. BENEFITS SECTION */}
-      <section className="py-20 bg-[#0d0009] relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#ff2e88] rounded-full mix-blend-screen filter blur-[150px] opacity-20 animate-[float_10s_ease-in-out_infinite]" />
-          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#c1005b] rounded-full mix-blend-screen filter blur-[150px] opacity-20 animate-[float_8s_ease-in-out_infinite_reverse]" />
+      <section className="py-24 bg-[#0d0009] relative overflow-hidden">
+        {/* Background atmosphere */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-[#ff2e88] rounded-full mix-blend-screen filter blur-[160px] opacity-10" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#c1005b] rounded-full mix-blend-screen filter blur-[120px] opacity-15 animate-[float_10s_ease-in-out_infinite]" />
+          <div className="absolute bottom-0 right-0 w-80 h-80 bg-[#ff6b9d] rounded-full mix-blend-screen filter blur-[120px] opacity-10 animate-[float_8s_ease-in-out_infinite_reverse]" />
+          {/* Subtle grid */}
+          <div className="absolute inset-0 opacity-[0.03]" style={{backgroundImage:"linear-gradient(rgba(255,46,136,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,46,136,1) 1px,transparent 1px)", backgroundSize:"60px 60px"}} />
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
-          <motion.h2
+          {/* Section header */}
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeInUp}
-            className="text-3xl md:text-4xl font-bold font-serif text-center mb-16 text-white"
+            className="text-center mb-20"
           >
-            💎 Benefícios
-          </motion.h2>
+            <span className="inline-block text-xs font-bold uppercase tracking-[0.3em] text-[#ff6b9d] mb-4 px-4 py-1.5 rounded-full border border-[#ff2e88]/30 bg-[#ff2e88]/10">
+              Por que escolher
+            </span>
+            <h2 className="text-4xl md:text-5xl font-black font-serif text-white leading-tight">
+              Tudo que você precisa,<br />
+              <span className="bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#ff6b9d] text-transparent bg-clip-text">
+                em um só kit
+              </span>
+            </h2>
+          </motion.div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Bento-style grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-6xl mx-auto">
             {[
               {
                 title: "Editável no Canva",
-                icon: <Star className="w-8 h-8" />,
+                desc: "Personalize textos, cores e imagens com sua marca em minutos. Sem precisar de designer.",
+                icon: <Star className="w-6 h-6" />,
+                tag: "100% editável",
+                accent: "from-[#ff6b9d] to-[#ff2e88]",
               },
               {
-                title: "Design premium",
-                icon: <Diamond className="w-8 h-8" />,
+                title: "Design Premium",
+                desc: "Visual sofisticado que impressiona suas alunas e eleva o nível do seu curso instantaneamente.",
+                icon: <Diamond className="w-6 h-6" />,
+                tag: "Nível agência",
+                accent: "from-[#ff2e88] to-[#c1005b]",
               },
               {
-                title: "Entrega imediata",
-                icon: <Zap className="w-8 h-8" />,
+                title: "Entrega Imediata",
+                desc: "Acesso direto no seu e-mail logo após a confirmação do pagamento. Sem espera.",
+                icon: <Zap className="w-6 h-6" />,
+                tag: "Acesso instantâneo",
+                accent: "from-[#c1005b] to-[#ff2e88]",
               },
               {
-                title: "Ideal para instrutoras",
-                icon: <Crown className="w-8 h-8" />,
+                title: "Para Nail Designers",
+                desc: "Material criado especialmente para instrutoras. Cada detalhe pensado para o seu público.",
+                icon: <Crown className="w-6 h-6" />,
+                tag: "Feito pra você",
+                accent: "from-[#ff6b9d] to-[#c1005b]",
               },
             ].map((benefit, i) => (
               <motion.div
@@ -254,17 +280,41 @@ export default function LandingPage() {
                 whileInView="visible"
                 viewport={{ once: true }}
                 variants={{
-                  hidden: { opacity: 0, scale: 0.9 },
-                  visible: { opacity: 1, scale: 1, transition: { delay: i * 0.1 } },
+                  hidden: { opacity: 0, y: 40 },
+                  visible: { opacity: 1, y: 0, transition: { delay: i * 0.1, duration: 0.6, ease: "easeOut" } },
                 }}
-                className="bg-white/5 backdrop-blur-lg border border-white/10 hover:border-[#ff2e88]/50 p-8 rounded-2xl text-center group transition-all duration-300"
+                whileHover={{ y: -6, transition: { duration: 0.25 } }}
+                className="group relative rounded-2xl overflow-hidden cursor-default"
               >
-                <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br from-[#ff6b9d] to-[#ff2e88] flex items-center justify-center text-white shadow-[0_0_20px_rgba(255,46,136,0.3)] group-hover:scale-110 transition-transform">
-                  {benefit.icon}
+                {/* Glass card */}
+                <div className="absolute inset-0 bg-white/[0.04] backdrop-blur-sm border border-white/10 rounded-2xl group-hover:border-[#ff2e88]/40 transition-colors duration-400" />
+                {/* Hover glow sweep */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(ellipse_at_top_left,rgba(255,46,136,0.12),transparent_65%)] rounded-2xl" />
+
+                <div className="relative p-7 flex flex-col h-full min-h-[220px]">
+                  {/* Top row: icon + tag */}
+                  <div className="flex items-start justify-between mb-6">
+                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${benefit.accent} flex items-center justify-center text-white shadow-[0_4px_20px_rgba(255,46,136,0.35)] group-hover:shadow-[0_6px_30px_rgba(255,46,136,0.55)] transition-shadow duration-300`}>
+                      {benefit.icon}
+                    </div>
+                    <span className={`text-[10px] font-bold uppercase tracking-widest bg-gradient-to-r ${benefit.accent} text-transparent bg-clip-text border border-[#ff2e88]/25 px-2.5 py-1 rounded-full`}>
+                      {benefit.tag}
+                    </span>
+                  </div>
+
+                  {/* Text */}
+                  <div className="flex-1">
+                    <h3 className="text-xl font-black text-white mb-2 leading-tight group-hover:text-[#ff9dc4] transition-colors duration-300">
+                      {benefit.title}
+                    </h3>
+                    <p className="text-sm text-white/45 leading-relaxed group-hover:text-white/65 transition-colors duration-300">
+                      {benefit.desc}
+                    </p>
+                  </div>
+
+                  {/* Bottom line accent */}
+                  <div className={`mt-6 h-0.5 w-0 group-hover:w-full bg-gradient-to-r ${benefit.accent} rounded-full transition-all duration-500`} />
                 </div>
-                <h3 className="text-lg font-semibold text-white">
-                  {benefit.title}
-                </h3>
               </motion.div>
             ))}
           </div>
