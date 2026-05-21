@@ -342,7 +342,7 @@ export default function LandingPage() {
             {[
               { step: "01", title: "Receba no e-mail", desc: "Acesso imediato após a compra", icon: <Mail className="w-5 h-5" /> },
               { step: "02", title: "Edite no Canva", desc: "Personalize com sua marca", icon: <Star className="w-5 h-5" /> },
-              { step: "03", title: "Use nas suas aulas", desc: "Material que impressiona", icon: <Crown className="w-5 h-5" /> },
+              { step: "03", title: "Use nas suas aulas", desc: "Imprima ou envie digital — material que impressiona", icon: <Crown className="w-5 h-5" /> },
             ].map((item, i) => (
               <div key={i} className="flex md:flex-col items-center md:items-center flex-1 w-full">
                 <motion.div
