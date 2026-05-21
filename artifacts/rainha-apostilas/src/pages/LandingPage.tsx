@@ -12,7 +12,7 @@ import {
   ChevronRight,
   Diamond,
 } from "lucide-react";
-import heroImg from "@assets/0e3ebcdd-87bf-4a0b-88c9-cccfdb37a419_1779399095018.jpg";
+import heroImg from "@assets/01_1779399666543.png";
 import img01 from "@assets/01_1779399095020.jpg";
 import img02 from "@assets/02_1779399095021.jpg";
 import img03 from "@assets/03_1779399095021.jpg";
