@@ -97,7 +97,7 @@ export default function LandingPage() {
               className="space-y-8"
             >
               <motion.div variants={fadeInUp} className="space-y-2">
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-black font-serif leading-tight">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-black font-serif leading-tight text-center">
                   <span className="block text-gray-300">Suas alunas enxergam</span>
                   <span className="block text-gray-300">valor no seu</span>
                   <span className="block bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] text-transparent bg-clip-text">
