@@ -12,7 +12,7 @@ import {
   ChevronRight,
   Diamond,
 } from "lucide-react";
-import heroImg from "@assets/01_1779399666543.png";
+import heroImg from "@assets/01_1779399807280.png";
 import img01 from "@assets/01_1779399095020.jpg";
 import img02 from "@assets/02_1779399095021.jpg";
 import img03 from "@assets/03_1779399095021.jpg";
@@ -88,65 +88,61 @@ export default function LandingPage() {
         <div className="absolute bottom-10 right-10 w-80 h-80 bg-[#c1005b] rounded-full mix-blend-screen filter blur-[120px] opacity-40 animate-[float_8s_ease-in-out_infinite_reverse]" />
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={staggerContainer}
-              className="space-y-8"
-            >
-              <motion.div variants={fadeInUp} className="space-y-2">
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-black font-serif leading-tight text-center">
-                  <span className="block text-gray-300">Suas alunas enxergam</span>
-                  <span className="block text-gray-300">valor no seu</span>
-                  <span className="block bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] text-transparent bg-clip-text">
-                    material?
-                  </span>
-                </h1>
-              </motion.div>
-              <motion.div variants={fadeInUp}>
-                <p className="text-lg text-gray-300 max-w-lg leading-relaxed">
-                  Transforme seus cursos com apostilas premium editáveis no Canva e
-                  impressione suas clientes com um material profissional.
-                </p>
-              </motion.div>
-              <motion.div variants={fadeInUp} className="pt-4">
-                <button className="w-full sm:w-auto bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-bold text-lg px-8 py-4 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.5)] hover:scale-105 transition-transform duration-300 animate-[pulse-glow_2s_infinite]">
-                  QUERO MEU KIT
-                </button>
-              </motion.div>
-              <motion.div
-                variants={fadeInUp}
-                className="flex flex-wrap gap-4 text-sm text-gray-400 pt-4"
-              >
-                <div className="flex items-center gap-1.5">
-                  <Lock className="w-4 h-4 text-[#ff6b9d]" /> Acesso imediato
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Star className="w-4 h-4 text-[#ff6b9d]" /> Editável no Canva
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Shield className="w-4 h-4 text-[#ff6b9d]" /> Pagamento seguro
-                </div>
-              </motion.div>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={staggerContainer}
+            className="flex flex-col items-center space-y-8 text-center"
+          >
+            <motion.div variants={fadeInUp} className="space-y-2">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black font-serif leading-tight text-center">
+                <span className="block text-gray-300">Suas alunas enxergam</span>
+                <span className="block text-gray-300">valor no seu</span>
+                <span className="block bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] text-transparent bg-clip-text">
+                  material?
+                </span>
+              </h1>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="relative lg:ml-auto animate-[float_6s_ease-in-out_infinite]"
+              variants={fadeInUp}
+              className="relative w-full max-w-lg animate-[float_6s_ease-in-out_infinite]"
             >
               <div className="absolute inset-0 bg-[#ff2e88] filter blur-[60px] opacity-30 rounded-full" />
               <img
                 src={heroImg}
-                alt="Kit de Apostilas"
-                className="relative z-10 w-full max-w-lg mx-auto rounded-2xl shadow-2xl border border-white/10"
+                alt="Kit de Apostilas Premium"
+                className="relative z-10 w-full mx-auto rounded-2xl shadow-2xl border border-white/10"
               />
             </motion.div>
-          </div>
+
+            <motion.div variants={fadeInUp}>
+              <p className="text-lg text-gray-300 max-w-lg leading-relaxed">
+                Transforme seus cursos com apostilas premium editáveis no Canva e
+                impressione suas clientes com um material profissional.
+              </p>
+            </motion.div>
+            <motion.div variants={fadeInUp} className="pt-2">
+              <button className="w-full sm:w-auto bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-bold text-lg px-8 py-4 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.5)] hover:scale-105 transition-transform duration-300 animate-[pulse-glow_2s_infinite]">
+                QUERO MEU KIT
+              </button>
+            </motion.div>
+            <motion.div
+              variants={fadeInUp}
+              className="flex flex-wrap justify-center gap-4 text-sm text-gray-400"
+            >
+              <div className="flex items-center gap-1.5">
+                <Lock className="w-4 h-4 text-[#ff6b9d]" /> Acesso imediato
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Star className="w-4 h-4 text-[#ff6b9d]" /> Editável no Canva
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Shield className="w-4 h-4 text-[#ff6b9d]" /> Pagamento seguro
+              </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
