@@ -11,6 +11,7 @@ import {
   Crown,
   ChevronRight,
   Diamond,
+  Mail,
 } from "lucide-react";
 import heroImg from "@assets/01_1779399807280.png";
 
@@ -322,72 +323,61 @@ export default function LandingPage() {
       </section>
 
       {/* 5. HOW IT WORKS */}
-      <section className="py-20 bg-[#fff5f8]">
-        <div className="container mx-auto px-4">
+      <section className="py-14 bg-white border-y border-gray-100">
+        <div className="container mx-auto px-4 max-w-4xl">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeInUp}
-            className="text-center mb-16"
+            className="text-center mb-10"
           >
-            <h2 className="text-3xl md:text-5xl font-bold font-serif mb-8 bg-gradient-to-r from-[#ff2e88] to-[#c1005b] text-transparent bg-clip-text">
+            <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#ff2e88]/70">Simples assim</span>
+            <h2 className="text-2xl md:text-3xl font-black font-serif mt-1 text-gray-900">
               Como funciona?
             </h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto relative">
-            <div className="hidden md:block absolute top-12 left-1/6 right-1/6 h-0.5 bg-gradient-to-r from-[#e8b4bc] to-[#ff2e88] opacity-30" />
-            
+          <div className="flex flex-col md:flex-row items-center md:items-start gap-0 md:gap-0 max-w-3xl mx-auto">
             {[
-              {
-                step: "1",
-                title: "Receba no e-mail",
-                desc: "Acesso imediato após a compra",
-              },
-              {
-                step: "2",
-                title: "Edite no Canva",
-                desc: "Personalize com sua marca de forma simples e rápida",
-              },
-              {
-                step: "3",
-                title: "Use nas suas aulas",
-                desc: "Material premium que encanta e valoriza seu curso",
-              },
+              { step: "01", title: "Receba no e-mail", desc: "Acesso imediato após a compra", icon: <Mail className="w-5 h-5" /> },
+              { step: "02", title: "Edite no Canva", desc: "Personalize com sua marca", icon: <Star className="w-5 h-5" /> },
+              { step: "03", title: "Use nas suas aulas", desc: "Material que impressiona", icon: <Crown className="w-5 h-5" /> },
             ].map((item, i) => (
-              <motion.div
-                key={i}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                className="relative z-10 text-center"
-              >
-                <div className="w-24 h-24 mx-auto bg-white rounded-full flex items-center justify-center border-4 border-[#fff5f8] shadow-xl mb-6 text-3xl font-bold font-serif text-[#ff2e88]">
-                  {item.step}
-                </div>
-                <h3 className="text-xl font-bold mb-3 text-gray-900">
-                  {item.title}
-                </h3>
-                <p className="text-gray-600 leading-relaxed">{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
+              <div key={i} className="flex md:flex-col items-center md:items-center flex-1 w-full">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.15, duration: 0.5 }}
+                  className="flex md:flex-col items-center gap-4 md:gap-0 md:text-center w-full md:w-auto px-4 py-4 md:py-0"
+                >
+                  {/* Step bubble */}
+                  <div className="relative flex-none">
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#ff6b9d] to-[#ff2e88] flex items-center justify-center text-white shadow-[0_4px_18px_rgba(255,46,136,0.35)]">
+                      {item.icon}
+                    </div>
+                    <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-white border-2 border-[#ff2e88] text-[10px] font-black text-[#ff2e88] flex items-center justify-center leading-none">
+                      {i + 1}
+                    </span>
+                  </div>
+                  {/* Text */}
+                  <div className="md:mt-4 text-left md:text-center">
+                    <p className="font-black text-gray-900 text-base leading-tight">{item.title}</p>
+                    <p className="text-xs text-gray-400 mt-0.5">{item.desc}</p>
+                  </div>
+                </motion.div>
 
-          <div className="mt-16 flex flex-wrap justify-center gap-4 text-sm font-semibold text-[#ff2e88]">
-            <span className="bg-[#ff2e88]/10 px-4 py-2 rounded-full">
-              100% Editável
-            </span>
-            <span className="bg-[#ff2e88]/10 px-4 py-2 rounded-full">
-              Canva Grátis
-            </span>
-            <span className="bg-[#ff2e88]/10 px-4 py-2 rounded-full">
-              Personalização Fácil
-            </span>
-            <span className="bg-[#ff2e88]/10 px-4 py-2 rounded-full">
-              Visual Premium
-            </span>
+                {/* Connector — hidden on last */}
+                {i < 2 && (
+                  <div className="hidden md:flex flex-1 items-center justify-center px-2 self-start mt-7">
+                    <div className="w-full h-px bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] opacity-30 relative">
+                      <ChevronRight className="w-4 h-4 text-[#ff2e88] absolute -right-2 -top-2" />
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>
