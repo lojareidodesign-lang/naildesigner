@@ -13,8 +13,7 @@ import {
   Diamond,
 } from "lucide-react";
 import heroImg from "@assets/01_1779399807280.png";
-import img01 from "@assets/01_1779399095020.jpg";
-import img02 from "@assets/02_1779399095021.jpg";
+
 import img03 from "@assets/03_1779399095021.jpg";
 import img04 from "@assets/04_1779399095022.jpg";
 
@@ -159,13 +158,7 @@ export default function LandingPage() {
             <h2 className="text-3xl md:text-4xl font-bold font-serif mb-6 text-gray-900">
               ✨ O que vai no kit
             </h2>
-            <div className="mb-8">
-              <img
-                src={img01}
-                alt="Horizontal Banner"
-                className="w-full max-w-4xl mx-auto rounded-2xl shadow-xl"
-              />
-            </div>
+
             <div className="flex items-center justify-center gap-4 text-xl md:text-2xl font-bold mb-12">
               <span className="line-through text-gray-400">De R$ 197,00</span>
               <span className="text-[#ff2e88]">Por apenas R$ 27,90</span>
@@ -278,11 +271,6 @@ export default function LandingPage() {
             <h2 className="text-3xl md:text-5xl font-bold font-serif mb-8 bg-gradient-to-r from-[#ff2e88] to-[#c1005b] text-transparent bg-clip-text">
               Como funciona?
             </h2>
-            <img
-              src={img02}
-              alt="Como funciona"
-              className="w-full max-w-2xl mx-auto rounded-2xl shadow-xl mb-16"
-            />
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto relative">
@@ -441,7 +429,7 @@ export default function LandingPage() {
         <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#1a0011] to-transparent z-10 pointer-events-none" />
         
         <div className="flex w-[200%] sm:w-[150%] md:w-[120%] lg:w-[100%] gap-6 animate-[scroll-x_30s_linear_infinite]">
-          {[heroImg, img01, img02, img03, img04, heroImg, img01, img02].map((src, i) => (
+          {[heroImg, img03, img04, heroImg, img03, img04].map((src, i) => (
             <div key={i} className="flex-none w-[280px] sm:w-[350px] md:w-[400px]">
               <img
                 src={src}
