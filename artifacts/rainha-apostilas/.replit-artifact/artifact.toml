@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Rainha das Apostilas"
+version = "1.0.0"
+id = "artifacts/rainha-apostilas"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19612
+
+[services.development]
+run = "pnpm --filter @workspace/rainha-apostilas run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/rainha-apostilas", "run", "build" ]
+publicDir = "artifacts/rainha-apostilas/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19612"
+BASE_PATH = "/"

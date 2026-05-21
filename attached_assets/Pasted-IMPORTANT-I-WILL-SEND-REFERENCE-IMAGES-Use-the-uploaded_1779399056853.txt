@@ -1,0 +1,497 @@
+IMPORTANT:
+
+I WILL SEND REFERENCE IMAGES.
+
+Use the uploaded reference images as:
+- visual inspiration
+- layout inspiration
+- color inspiration
+- section composition
+- product mockup presentation
+- typography hierarchy
+- glow effects
+- premium beauty aesthetic
+- CTA style inspiration
+- luxury visual direction
+
+Analyze the uploaded images carefully and follow the same PREMIUM VISUAL FEELING.
+
+The final landing page must visually match the level of:
+- premium Brazilian infoproducts
+- luxury beauty niche brands
+- high-converting Instagram creatives
+- cinematic feminine sales pages
+
+The page should inherit:
+- the strong pink gradients
+- glossy buttons
+- premium glow
+- luxury feminine aesthetic
+- emotional visual impact
+- premium mockup presentation
+- high-end composition style
+
+DO NOT copy exactly.
+Use the references only as inspiration to create something ORIGINAL but with the SAME LEVEL OF QUALITY AND VISUAL IMPACT.
+
+==================================================
+
+Create a COMPLETE READY-TO-DEPLOY high-converting landing page in React + TailwindCSS + Framer Motion.
+
+IMPORTANT:
+This is NOT a Canva editor.
+This is NOT a page builder.
+DO NOT create editable blocks.
+
+I want the FINAL REAL LANDING PAGE already coded, designed and visually finished.
+
+The page must already come:
+- premium
+- animated
+- responsive
+- modern
+- dynamic
+- emotional
+- optimized for conversion
+- ready to publish
+
+==================================================
+TECH STACK
+==================================================
+
+Use:
+- React
+- TailwindCSS
+- Framer Motion
+- Lucide React Icons
+
+Create:
+- clean structure
+- responsive design
+- smooth animations
+- hover effects
+- premium UI
+- modern sections
+
+==================================================
+VISUAL STYLE
+==================================================
+
+Create a PREMIUM Brazilian infoproduct landing page.
+
+Visual identity:
+- luxury feminine
+- beauty niche
+- cinematic
+- emotional
+- premium agency style
+- modern Instagram marketing aesthetic
+
+==================================================
+COLORS
+==================================================
+
+MAIN COLORS:
+- Hot Pink #ff2e88
+- Rose Pink
+- White
+- Black
+- Rose Gold glow
+- Soft nude ONLY as support color
+
+IMPORTANT:
+DO NOT make the page too neutral.
+
+I want:
+- strong contrast
+- vibrant gradients
+- stronger CTA sections
+- glossy buttons
+- impactful visuals
+
+The page should feel:
+“WOW THIS LOOKS EXPENSIVE.”
+
+==================================================
+BACKGROUND STYLE
+==================================================
+
+Use:
+- pink glow effects
+- blurred lights
+- premium gradients
+- luxury shadows
+- floating particles
+- cinematic lighting
+- premium dark sections mixed with white sections
+
+Alternate sections using:
+- white
+- soft pink
+- dark luxury backgrounds
+- pink gradients
+
+==================================================
+TYPOGRAPHY
+==================================================
+
+Use:
+- bold modern typography
+- luxury feminine fonts
+- strong hierarchy
+- premium spacing
+
+Headlines should feel:
+- emotional
+- powerful
+- elegant
+- premium
+- high-converting
+
+==================================================
+TOP BAR
+==================================================
+
+Create a sticky top urgency bar.
+
+Text:
+“⏰ Oferta acaba em 15:00”
+
+Secondary text:
+“Compre antes que acabe”
+
+Style:
+- animated glowing pink gradient
+- luxury premium look
+- fixed top bar
+
+==================================================
+HERO SECTION
+==================================================
+
+Create a visually IMPACTFUL hero section.
+
+Use uploaded images as:
+- product mockups
+- inspiration
+- visual references
+
+Layout:
+- modern premium composition
+- emotional visual hierarchy
+- luxury spacing
+
+HEADLINE:
+“Suas alunas enxergam valor no seu material?”
+
+SUBHEADLINE:
+“Transforme seus cursos com apostilas premium editáveis no Canva e impressione suas clientes com um material profissional.”
+
+Add:
+- premium product mockups
+- floating glow effects
+- animated elements
+- premium light effects
+- beauty niche visual
+
+==================================================
+MAIN CTA BUTTON
+==================================================
+
+Button text:
+“QUERO MEU KIT”
+
+CTA STYLE:
+- glossy hot pink gradient
+- strong glow effect
+- luxury shadow
+- hover animation
+- pulse effect
+- premium 3D feel
+- white bold text
+
+==================================================
+TRUST BADGES
+==================================================
+
+Below CTA add:
+
+- Acesso imediato
+- Editável no Canva
+- Pagamento seguro
+
+Use premium icon badges.
+
+==================================================
+WHAT’S INCLUDED SECTION
+==================================================
+
+TITLE:
+“✨ O que vai no kit”
+
+Create elegant premium cards.
+
+Include:
+
+✔ Apostila Gel Moldado  
+✔ Apostila Fibra de Vidro  
+✔ Apostila Forms F1  
+✔ Apostila Gel na Tips  
+✔ Apostila Banho de Gel  
+
+Cards should have:
+- hover animation
+- luxury shadows
+- rounded design
+- premium beauty aesthetic
+
+==================================================
+BENEFITS SECTION
+==================================================
+
+TITLE:
+“💎 Benefícios”
+
+Create animated premium cards:
+
+✅ Editável no Canva  
+✅ Design premium  
+✅ Entrega imediata  
+✅ Ideal para instrutoras Nail Designer
+
+Use:
+- glow effects
+- icons
+- glassmorphism
+- premium shadows
+
+==================================================
+HOW IT WORKS SECTION
+==================================================
+
+Create modern 3-step section.
+
+STEP 1:
+“Receba no e-mail”
+
+STEP 2:
+“Edite no Canva”
+
+STEP 3:
+“Use nas suas aulas”
+
+Add:
+- smartphone mockup
+- Canva preview
+- premium icons
+- elegant animations
+
+==================================================
+TESTIMONIALS SECTION
+==================================================
+
+Create TWO testimonial sections.
+
+Style:
+Instagram comment style.
+
+Use:
+- realistic Brazilian women profile photos
+- emotional comments
+- natural slang
+- beauty niche audience
+
+Create 3 testimonials per section.
+
+Examples:
+
+“Menina eu tô apaixonada nessas apostilas 😭”
+
+“Parece material de curso caro!”
+
+“Minhas clientes começaram me valorizar muito mais.”
+
+“Tudo editável e muito fácil de mexer.”
+
+Each testimonial must include:
+- profile image
+- username
+- likes
+- Instagram visual style
+- premium card design
+
+==================================================
+IMAGE CAROUSEL
+==================================================
+
+Create an animated horizontal carousel.
+
+Show:
+- apostila pages
+- Canva previews
+- product mockups
+- beauty niche materials
+
+Carousel style:
+- auto-scroll
+- smooth animation
+- premium shadows
+- luxury cards
+
+==================================================
+PRICING SECTION
+==================================================
+
+TITLE:
+“Escolha sua versão”
+
+Create TWO premium pricing cards.
+
+==================================================
+CARD 1
+==================================================
+
+PRICE:
+“R$ 27,00”
+
+DESCRIPTION:
+“Contém apenas o kit básico”
+
+BUTTON:
+“QUERO MEU KIT”
+
+Style:
+- elegant white/pink card
+- premium shadow
+- hover effect
+
+==================================================
+CARD 2 (MOST POPULAR)
+==================================================
+
+THIS CARD MUST DOMINATE VISUALLY.
+
+Badge:
+“🔥 MAIS VENDIDO”
+
+PRICE:
+“R$ 47,00”
+
+INCLUDES:
+- Todas as apostilas
+- Pack Instagram
+- Certificado
+- Formulários
+- Contratos
+- +3 bônus extras
+
+BUTTON:
+“QUERO ACESSO COMPLETO”
+
+STYLE:
+- premium dark background
+- glowing pink border
+- luxury shine effect
+- animated glow
+- biggest card
+- visually aggressive
+- premium contrast
+
+==================================================
+GUARANTEE SECTION
+==================================================
+
+TITLE:
+“🛡️ Garantia de 30 dias”
+
+TEXT:
+“Confiamos tanto nessas apostilas que garantimos: ou você ama o material ou devolvemos seu dinheiro.”
+
+Style:
+- luxury trust section
+- shield icon
+- premium spacing
+- elegant background
+
+==================================================
+FLOATING PURCHASE POPUP
+==================================================
+
+Create floating live purchase notifications.
+
+Examples:
+“✨ Amanda de São Paulo acabou de comprar”
+“💖 Juliana de Belo Horizonte garantiu o kit”
+“🔥 Camila do Rio de Janeiro entrou agora”
+“✨ Fernanda de Curitiba acabou de comprar”
+
+Requirements:
+- auto rotate every few seconds
+- floating animation
+- premium glassmorphism
+- modern visual
+
+==================================================
+WHATSAPP BUTTON
+==================================================
+
+Create floating WhatsApp button.
+
+Text:
+“Precisa de ajuda?”
+
+Add:
+- pulse animation
+- glossy effect
+- fixed position
+
+==================================================
+FOOTER
+==================================================
+
+Create minimal premium footer.
+
+Text:
+“@rainhadasapostilas2026”
+
+Style:
+- elegant
+- luxury
+- clean
+- modern
+
+==================================================
+ANIMATIONS
+==================================================
+
+Add:
+- scroll reveal animations
+- hover interactions
+- smooth transitions
+- floating elements
+- glow effects
+- shine animations
+- premium microinteractions
+
+==================================================
+IMPORTANT FINAL INSTRUCTIONS
+==================================================
+
+The landing page MUST:
+- feel expensive
+- look like a high-end creative agency made it
+- be visually addictive
+- be emotionally impactful
+- maximize conversion
+- look modern and premium
+- work perfectly on mobile
+- have strong Brazilian infoproduct aesthetic
+
+DO NOT:
+- create generic layouts
+- create builder interfaces
+- create Canva editing systems
+- explain the code
+
+JUST CREATE:
+a COMPLETE READY-TO-RUN PREMIUM LANDING PAGE.
