@@ -541,24 +541,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 7. IMAGE CAROUSEL */}
-      <section className="py-16 bg-[#1a0011] overflow-hidden relative">
-        <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#1a0011] to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#1a0011] to-transparent z-10 pointer-events-none" />
-        
-        <div className="flex w-[200%] sm:w-[150%] md:w-[120%] lg:w-[100%] gap-6 animate-[scroll-x_30s_linear_infinite]">
-          {[heroImg, img03, img04, heroImg, img03, img04].map((src, i) => (
-            <div key={i} className="flex-none w-[280px] sm:w-[350px] md:w-[400px]">
-              <img
-                src={src}
-                alt={`Gallery ${i}`}
-                className="w-full rounded-xl shadow-2xl border border-white/10 object-cover aspect-[4/3]"
-              />
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* 8. TESTIMONIALS SECTION 2 */}
       <section className="py-20 bg-[#fafafa]">
         <div className="container mx-auto px-4 max-w-5xl">
