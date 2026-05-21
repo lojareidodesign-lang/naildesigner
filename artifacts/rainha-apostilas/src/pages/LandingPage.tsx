@@ -165,70 +165,72 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 3. PRODUCT SHOWCASE */}
-      <section className="py-20 bg-white relative">
-        <div className="container mx-auto px-4">
+      {/* 3. APOSTILA PAGES CAROUSEL */}
+      <section className="py-20 bg-[#0d0009] relative overflow-hidden">
+        {/* Background glow */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#ff2e88] rounded-full mix-blend-screen filter blur-[180px] opacity-8" />
+        </div>
+
+        <div className="container mx-auto px-4 relative z-10 mb-12">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeInUp}
-            className="text-center mb-16"
+            className="text-center"
           >
-            <h2 className="text-3xl md:text-4xl font-bold font-serif mb-6 text-gray-900">
-              ✨ O que vai no kit
+            <span className="inline-block text-xs font-bold uppercase tracking-[0.3em] text-[#ff6b9d] mb-4 px-4 py-1.5 rounded-full border border-[#ff2e88]/30 bg-[#ff2e88]/10">
+              Conteúdo real
+            </span>
+            <h2 className="text-3xl md:text-5xl font-black font-serif text-white leading-tight mb-4">
+              Um pouquinho das páginas
+              <br />
+              <span className="bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#ff6b9d] text-transparent bg-clip-text">
+                das apostilas
+              </span>
             </h2>
-
+            <p className="text-white/50 text-base md:text-lg max-w-xl mx-auto">
+              Material 100% profissional — visual de agência, conteúdo completo e totalmente editável no Canva.
+            </p>
           </motion.div>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
-            {[
-              { title: "Gel Moldado", sub: "Técnicas profissionais passo a passo", num: "01" },
-              { title: "Fibra de Vidro", sub: "Técnicas profissionais passo a passo", num: "02" },
-              { title: "Forms F1", sub: "Técnicas profissionais passo a passo", num: "03" },
-              { title: "Gel na Tips", sub: "Técnicas profissionais passo a passo", num: "04" },
-              { title: "Banho de Gel", sub: "Técnicas profissionais passo a passo", num: "05" },
-            ].map((item, i) => (
-              <motion.div
+        {/* Carousel track 1 — left to right */}
+        <div className="relative overflow-hidden mb-4">
+          <div className="flex gap-4 animate-[marquee_35s_linear_infinite]" style={{ width: "max-content" }}>
+            {[page01, page02, page03, page04, page05, page06, page07, page08, page09,
+              page01, page02, page03, page04, page05, page06, page07, page08, page09].map((img, i) => (
+              <div
                 key={i}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={{
-                  hidden: { opacity: 0, y: 30 },
-                  visible: { opacity: 1, y: 0, transition: { delay: i * 0.08, duration: 0.5 } },
-                }}
-                className="group relative overflow-hidden rounded-2xl cursor-default"
+                className="relative flex-none w-52 h-72 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10 hover:border-[#ff2e88]/50 transition-all duration-300 hover:scale-105 hover:shadow-[0_12px_40px_rgba(255,46,136,0.25)]"
               >
-                {/* Card gradient background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-white via-[#fff0f7] to-[#ffe0ef] group-hover:from-[#fff0f7] group-hover:to-[#ffd0e8] transition-all duration-500" />
-                {/* Glow on hover */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_top_right,rgba(255,46,136,0.15),transparent_70%)]" />
-                {/* Pink accent bar */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] rounded-t-2xl" />
-
-                <div className="relative p-6 flex items-center gap-5 border border-[#f0c0d8] group-hover:border-[#ff2e88]/40 rounded-2xl transition-colors duration-300 shadow-[0_4px_24px_rgba(255,46,136,0.06)] group-hover:shadow-[0_8px_40px_rgba(255,46,136,0.18)]">
-                  {/* Number badge */}
-                  <div className="flex-none w-14 h-14 rounded-xl bg-gradient-to-br from-[#ff6b9d] to-[#ff2e88] flex items-center justify-center shadow-[0_4px_16px_rgba(255,46,136,0.4)] group-hover:shadow-[0_6px_24px_rgba(255,46,136,0.6)] transition-shadow duration-300">
-                    <span className="text-white font-black text-lg leading-none">{item.num}</span>
-                  </div>
-                  {/* Text */}
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-[#ff2e88]/70 mb-0.5">Apostila</p>
-                    <h3 className="font-black text-gray-900 text-lg leading-tight group-hover:text-[#c1005b] transition-colors duration-300">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs text-gray-400 mt-1 leading-snug">{item.sub}</p>
-                  </div>
-                  {/* Check icon */}
-                  <div className="flex-none w-8 h-8 rounded-full bg-white border-2 border-[#ff2e88]/20 group-hover:border-[#ff2e88] group-hover:bg-[#ff2e88] flex items-center justify-center transition-all duration-300 shadow-sm">
-                    <CheckCircle2 className="w-4 h-4 text-[#ff2e88] group-hover:text-white transition-colors duration-300" />
-                  </div>
-                </div>
-              </motion.div>
+                <img src={img} alt={`Página da apostila ${(i % 9) + 1}`} className="w-full h-full object-cover object-top" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+              </div>
             ))}
           </div>
         </div>
+
+        {/* Carousel track 2 — right to left (offset) */}
+        <div className="relative overflow-hidden">
+          <div className="flex gap-4 animate-[marquee-reverse_40s_linear_infinite]" style={{ width: "max-content" }}>
+            {[page05, page06, page07, page08, page09, page01, page02, page03, page04,
+              page05, page06, page07, page08, page09, page01, page02, page03, page04].map((img, i) => (
+              <div
+                key={i}
+                className="relative flex-none w-52 h-72 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10 hover:border-[#ff2e88]/50 transition-all duration-300 hover:scale-105 hover:shadow-[0_12px_40px_rgba(255,46,136,0.25)]"
+              >
+                <img src={img} alt={`Página da apostila ${(i % 9) + 1}`} className="w-full h-full object-cover object-top" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Edge fade overlays */}
+        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#0d0009] to-transparent pointer-events-none z-10" />
+        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#0d0009] to-transparent pointer-events-none z-10" />
       </section>
 
       {/* 4. BENEFITS SECTION */}
@@ -399,74 +401,6 @@ export default function LandingPage() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* 5.5 APOSTILA PAGES CAROUSEL */}
-      <section className="py-20 bg-[#0d0009] relative overflow-hidden">
-        {/* Background glow */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#ff2e88] rounded-full mix-blend-screen filter blur-[180px] opacity-8" />
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10 mb-12">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="text-center"
-          >
-            <span className="inline-block text-xs font-bold uppercase tracking-[0.3em] text-[#ff6b9d] mb-4 px-4 py-1.5 rounded-full border border-[#ff2e88]/30 bg-[#ff2e88]/10">
-              Conteúdo real
-            </span>
-            <h2 className="text-3xl md:text-5xl font-black font-serif text-white leading-tight mb-4">
-              Um pouquinho das páginas
-              <br />
-              <span className="bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#ff6b9d] text-transparent bg-clip-text">
-                das apostilas
-              </span>
-            </h2>
-            <p className="text-white/50 text-base md:text-lg max-w-xl mx-auto">
-              Material 100% profissional — visual de agência, conteúdo completo e totalmente editável no Canva.
-            </p>
-          </motion.div>
-        </div>
-
-        {/* Carousel track 1 — left to right */}
-        <div className="relative overflow-hidden mb-4">
-          <div className="flex gap-4 animate-[marquee_35s_linear_infinite]" style={{ width: "max-content" }}>
-            {[page01, page02, page03, page04, page05, page06, page07, page08, page09,
-              page01, page02, page03, page04, page05, page06, page07, page08, page09].map((img, i) => (
-              <div
-                key={i}
-                className="relative flex-none w-52 h-72 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10 hover:border-[#ff2e88]/50 transition-all duration-300 hover:scale-105 hover:shadow-[0_12px_40px_rgba(255,46,136,0.25)]"
-              >
-                <img src={img} alt={`Página da apostila ${(i % 9) + 1}`} className="w-full h-full object-cover object-top" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Carousel track 2 — right to left (offset) */}
-        <div className="relative overflow-hidden">
-          <div className="flex gap-4 animate-[marquee-reverse_40s_linear_infinite]" style={{ width: "max-content" }}>
-            {[page05, page06, page07, page08, page09, page01, page02, page03, page04,
-              page05, page06, page07, page08, page09, page01, page02, page03, page04].map((img, i) => (
-              <div
-                key={i}
-                className="relative flex-none w-52 h-72 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10 hover:border-[#ff2e88]/50 transition-all duration-300 hover:scale-105 hover:shadow-[0_12px_40px_rgba(255,46,136,0.25)]"
-              >
-                <img src={img} alt={`Página da apostila ${(i % 9) + 1}`} className="w-full h-full object-cover object-top" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Edge fade overlays */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#0d0009] to-transparent pointer-events-none z-10" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#0d0009] to-transparent pointer-events-none z-10" />
       </section>
 
       {/* 6. TESTIMONIALS SECTION 1 */}
