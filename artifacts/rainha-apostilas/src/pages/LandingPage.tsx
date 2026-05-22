@@ -19,8 +19,6 @@ import {
 } from "lucide-react";
 import heroImg from "@assets/01_1779399807280.png";
 
-import img03 from "@assets/03_1779399095021.jpg";
-import img04 from "@assets/04_1779399095022.jpg";
 import post01 from "@assets/05_1779401448333.jpg";
 import post02 from "@assets/09_1779401448334.jpg";
 import post03 from "@assets/19_1779401448335.jpg";
@@ -132,6 +130,7 @@ export default function LandingPage() {
               <img
                 src={heroImg}
                 alt="Kit de Apostilas Premium"
+                fetchPriority="high"
                 className="relative z-10 w-full mx-auto rounded-2xl shadow-2xl border border-white/10"
               />
             </motion.div>
@@ -407,7 +406,7 @@ export default function LandingPage() {
                     {/* Avatar with IG gradient ring */}
                     <div className="p-[2px] rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]">
                       <div className="p-[2px] rounded-full bg-white">
-                        <img src={p.avatar} alt={p.name} className="w-8 h-8 rounded-full object-cover" />
+                        <img src={p.avatar} alt={p.name} loading="lazy" className="w-8 h-8 rounded-full object-cover" />
                       </div>
                     </div>
                     <div>
@@ -420,7 +419,7 @@ export default function LandingPage() {
 
                 {/* Post Image */}
                 <div className="relative w-full aspect-square bg-gray-100 overflow-hidden">
-                  <img src={p.postImg} alt="post" className="w-full h-full object-cover" />
+                  <img src={p.postImg} alt="post" loading="lazy" className="w-full h-full object-cover" />
                 </div>
 
                 {/* Action bar */}
@@ -508,7 +507,7 @@ export default function LandingPage() {
             {[page01, page02, page03, page04, page05, page06, page07, page08, page09,
               page01, page02, page03, page04, page05, page06, page07, page08, page09].map((img, i) => (
               <div key={i} className="relative flex-none w-52 h-72 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10 hover:border-[#ff2e88]/50 transition-all duration-300 hover:scale-105 hover:shadow-[0_12px_40px_rgba(255,46,136,0.25)]">
-                <img src={img} alt={`Página da apostila ${(i % 9) + 1}`} className="w-full h-full object-cover object-top" />
+                <img src={img} alt={`Página da apostila ${(i % 9) + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
               </div>
             ))}
@@ -520,7 +519,7 @@ export default function LandingPage() {
             {[page05, page06, page07, page08, page09, page01, page02, page03, page04,
               page05, page06, page07, page08, page09, page01, page02, page03, page04].map((img, i) => (
               <div key={i} className="relative flex-none w-52 h-72 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10 hover:border-[#ff2e88]/50 transition-all duration-300 hover:scale-105 hover:shadow-[0_12px_40px_rgba(255,46,136,0.25)]">
-                <img src={img} alt={`Página da apostila ${(i % 9) + 1}`} className="w-full h-full object-cover object-top" />
+                <img src={img} alt={`Página da apostila ${(i % 9) + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
               </div>
             ))}
@@ -590,8 +589,8 @@ export default function LandingPage() {
                 <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span className="text-[#ff6b9d] font-bold">+3 bônus extras exclusivos</span></li>
               </ul>
 
-              <a href="https://pay.cakto.com.br/nh6qf6n_894610" target="_blank" rel="noopener noreferrer" className="w-full bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-black text-lg py-5 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.6)] hover:scale-105 transition-transform duration-300 flex items-center justify-center gap-2">
-                QUERO ACESSO COMPLETO <ChevronRight className="w-5 h-5" />
+              <a href="https://pay.cakto.com.br/nh6qf6n_894610" target="_blank" rel="noopener noreferrer" className="block w-full bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-black text-lg py-5 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.6)] hover:scale-105 transition-transform duration-300 text-center">
+                QUERO MEU KIT COMPLETO →
               </a>
             </motion.div>
           </div>
@@ -664,7 +663,7 @@ export default function LandingPage() {
                   <div className="flex items-center gap-2.5">
                     <div className="p-[2px] rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]">
                       <div className="p-[2px] rounded-full bg-white">
-                        <img src={p.avatar} alt={p.name} className="w-8 h-8 rounded-full object-cover" />
+                        <img src={p.avatar} alt={p.name} loading="lazy" className="w-8 h-8 rounded-full object-cover" />
                       </div>
                     </div>
                     <div>
@@ -677,7 +676,7 @@ export default function LandingPage() {
 
                 {/* Post Image */}
                 <div className="relative w-full aspect-square bg-gray-100 overflow-hidden">
-                  <img src={p.postImg} alt="post" className="w-full h-full object-cover" />
+                  <img src={p.postImg} alt="post" loading="lazy" className="w-full h-full object-cover" />
                 </div>
 
                 {/* Action bar */}
