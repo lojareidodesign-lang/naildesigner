@@ -805,9 +805,9 @@ export default function LandingPage() {
             <p className="text-xl text-gray-400 mb-12">
               Sua próxima aluna vai perceber a diferença no material que você entrega.
             </p>
-            <button className="w-full sm:w-auto bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-black text-xl px-12 py-6 rounded-full shadow-[0_0_30px_rgba(255,46,136,0.5)] hover:scale-105 transition-transform duration-300 animate-[pulse-glow_2s_infinite]">
+            <a href="#precos" className="inline-block w-full sm:w-auto bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-black text-xl px-12 py-6 rounded-full shadow-[0_0_30px_rgba(255,46,136,0.5)] hover:scale-105 transition-transform duration-300 animate-[pulse-glow_2s_infinite] text-center">
               QUERO MEU KIT AGORA →
-            </button>
+            </a>
           </motion.div>
         </div>
       </section>
@@ -826,38 +826,41 @@ export default function LandingPage() {
       {/* FLOATING ELEMENTS */}
       
       {/* Purchase Popup */}
-      <div className="fixed bottom-6 left-6 z-50 pointer-events-none">
+      <div className="fixed bottom-6 left-4 z-50 pointer-events-none max-w-[280px]">
         <AnimatePresence mode="wait">
           <motion.div
             key={activePopup}
-            initial={{ opacity: 0, x: -50, scale: 0.9 }}
+            initial={{ opacity: 0, x: -60, scale: 0.85 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.9 }}
-            transition={{ duration: 0.4 }}
-            className="bg-white/90 backdrop-blur-md border-l-4 border-[#ff2e88] p-4 rounded-r-lg shadow-xl text-sm font-medium text-gray-900 max-w-xs"
+            exit={{ opacity: 0, x: -40, scale: 0.9 }}
+            transition={{ duration: 0.45, ease: "easeOut" }}
+            className="relative overflow-hidden rounded-2xl shadow-[0_8px_32px_rgba(255,46,136,0.25)]"
           >
-            {popups[activePopup]}
+            {/* Gradient background */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#1a0011] to-[#2d0020] border border-[#ff2e88]/40 rounded-2xl" />
+            {/* Pink shimmer line */}
+            <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b]" />
+
+            <div className="relative px-4 py-3 flex items-center gap-3">
+              {/* Animated avatar dot */}
+              <div className="relative flex-none">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#ff6b9d] to-[#ff2e88] flex items-center justify-center shadow-[0_0_12px_rgba(255,46,136,0.6)]">
+                  <span className="text-base">💅</span>
+                </div>
+                <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-400 rounded-full border-2 border-[#1a0011]" />
+              </div>
+
+              {/* Text */}
+              <div className="flex-1 min-w-0">
+                <p className="text-[11px] text-[#ff9dc4] font-bold uppercase tracking-wider mb-0.5">Nova compra!</p>
+                <p className="text-xs text-white font-semibold leading-snug">{popups[activePopup]}</p>
+                <p className="text-[10px] text-white/40 mt-0.5">agora mesmo 🔥</p>
+              </div>
+            </div>
           </motion.div>
         </AnimatePresence>
       </div>
 
-      {/* WhatsApp Button */}
-      <a
-        href="https://wa.me/"
-        target="_blank"
-        rel="noreferrer"
-        className="fixed bottom-6 right-6 z-50 group flex items-center"
-      >
-        <div className="mr-3 bg-white px-3 py-1.5 rounded-lg shadow-lg text-sm font-semibold text-gray-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-x-4 group-hover:translate-x-0">
-          Precisa de ajuda?
-        </div>
-        <div className="relative">
-          <div className="absolute inset-0 bg-green-500 rounded-full animate-ping opacity-75" />
-          <div className="w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white shadow-xl relative z-10 hover:bg-green-600 transition-colors">
-            <MessageCircle className="w-7 h-7" />
-          </div>
-        </div>
-      </a>
     </div>
   );
 }
