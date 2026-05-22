@@ -560,9 +560,9 @@ export default function LandingPage() {
               <p className="text-gray-600 mb-8 border-b border-gray-100 pb-8">
                 Apenas as apostilas do kit básico
               </p>
-              <button className="w-full border-2 border-[#ff2e88] text-[#ff2e88] font-bold py-4 rounded-full hover:bg-[#ff2e88] hover:text-white transition-colors duration-300">
+              <a href="https://pay.cakto.com.br/nh6qf6n_894610" target="_blank" rel="noopener noreferrer" className="block w-full border-2 border-[#ff2e88] text-[#ff2e88] font-bold py-4 rounded-full hover:bg-[#ff2e88] hover:text-white transition-colors duration-300 text-center">
                 QUERO MEU KIT
-              </button>
+              </a>
             </motion.div>
 
             {/* Premium Card */}
@@ -590,9 +590,9 @@ export default function LandingPage() {
                 <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span className="text-[#ff6b9d] font-bold">+3 bônus extras exclusivos</span></li>
               </ul>
 
-              <button className="w-full bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-black text-lg py-5 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.6)] hover:scale-105 transition-transform duration-300 flex items-center justify-center gap-2">
+              <a href="https://pay.cakto.com.br/nh6qf6n_894610" target="_blank" rel="noopener noreferrer" className="w-full bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-black text-lg py-5 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.6)] hover:scale-105 transition-transform duration-300 flex items-center justify-center gap-2">
                 QUERO ACESSO COMPLETO <ChevronRight className="w-5 h-5" />
-              </button>
+              </a>
             </motion.div>
           </div>
         </div>
