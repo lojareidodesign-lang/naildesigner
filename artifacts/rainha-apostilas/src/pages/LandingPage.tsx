@@ -531,6 +531,73 @@ export default function LandingPage() {
         <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#0d0009] to-transparent pointer-events-none z-10" />
       </section>
 
+      {/* PRICING SECTION — moved here */}
+      <section className="py-24 bg-[#1a0011] relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#ff2e88]/10 to-transparent pointer-events-none" />
+        
+        <div className="container mx-auto px-4 relative z-10 max-w-6xl">
+          <motion.h2
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+            className="text-4xl md:text-5xl font-bold font-serif text-center mb-16 text-white"
+          >
+            Escolha sua versão
+          </motion.h2>
+
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            {/* Basic Card */}
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="bg-white rounded-3xl p-8 shadow-xl order-2 md:order-1 relative z-10"
+            >
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">Kit Básico</h3>
+              <div className="text-gray-400 line-through mb-1">De R$ 197</div>
+              <div className="text-4xl font-bold text-[#ff2e88] mb-6">R$ 27,00</div>
+              <p className="text-gray-600 mb-8 border-b border-gray-100 pb-8">
+                Apenas as apostilas do kit básico
+              </p>
+              <button className="w-full border-2 border-[#ff2e88] text-[#ff2e88] font-bold py-4 rounded-full hover:bg-[#ff2e88] hover:text-white transition-colors duration-300">
+                QUERO MEU KIT
+              </button>
+            </motion.div>
+
+            {/* Premium Card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="bg-gradient-to-b from-[#2d0020] to-[#1a0011] rounded-3xl p-10 shadow-[0_0_40px_rgba(255,46,136,0.3)] border border-[#ff2e88] relative order-1 md:order-2 z-20 md:-ml-4 transform md:scale-105 animate-[pulse-glow_3s_infinite]"
+            >
+              <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] text-white font-bold px-6 py-2 rounded-full shadow-lg whitespace-nowrap">
+                🔥 MAIS VENDIDO
+              </div>
+              <h3 className="text-3xl font-bold text-white mb-2">Kit Completo</h3>
+              <div className="text-gray-400 line-through mb-1">De R$ 297</div>
+              <div className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] mb-8">
+                R$ 47,00
+              </div>
+              
+              <ul className="space-y-4 mb-10 text-gray-300">
+                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span className="font-semibold text-white">Todas as apostilas</span></li>
+                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Pack Instagram (+300 posts editáveis)</span></li>
+                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Certificado</span></li>
+                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Formulários profissionais</span></li>
+                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Contratos editáveis</span></li>
+                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span className="text-[#ff6b9d] font-bold">+3 bônus extras exclusivos</span></li>
+              </ul>
+
+              <button className="w-full bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-black text-lg py-5 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.6)] hover:scale-105 transition-transform duration-300 flex items-center justify-center gap-2">
+                QUERO ACESSO COMPLETO <ChevronRight className="w-5 h-5" />
+              </button>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* 8. TESTIMONIALS SECTION 2 */}
       <section className="py-20 bg-[#fafafa]">
         <div className="container mx-auto px-4 max-w-5xl">
@@ -699,73 +766,6 @@ export default function LandingPage() {
                 <p className="text-gray-600 text-sm">{item.desc}</p>
               </motion.div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. PRICING SECTION */}
-      <section className="py-24 bg-[#1a0011] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#ff2e88]/10 to-transparent pointer-events-none" />
-        
-        <div className="container mx-auto px-4 relative z-10 max-w-6xl">
-          <motion.h2
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="text-4xl md:text-5xl font-bold font-serif text-center mb-16 text-white"
-          >
-            Escolha sua versão
-          </motion.h2>
-
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-            {/* Basic Card */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-3xl p-8 shadow-xl order-2 md:order-1 relative z-10"
-            >
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">Kit Básico</h3>
-              <div className="text-gray-400 line-through mb-1">De R$ 197</div>
-              <div className="text-4xl font-bold text-[#ff2e88] mb-6">R$ 27,00</div>
-              <p className="text-gray-600 mb-8 border-b border-gray-100 pb-8">
-                Apenas as apostilas do kit básico
-              </p>
-              <button className="w-full border-2 border-[#ff2e88] text-[#ff2e88] font-bold py-4 rounded-full hover:bg-[#ff2e88] hover:text-white transition-colors duration-300">
-                QUERO MEU KIT
-              </button>
-            </motion.div>
-
-            {/* Premium Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="bg-gradient-to-b from-[#2d0020] to-[#1a0011] rounded-3xl p-10 shadow-[0_0_40px_rgba(255,46,136,0.3)] border border-[#ff2e88] relative order-1 md:order-2 z-20 md:-ml-4 transform md:scale-105 animate-[pulse-glow_3s_infinite]"
-            >
-              <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] text-white font-bold px-6 py-2 rounded-full shadow-lg whitespace-nowrap">
-                🔥 MAIS VENDIDO
-              </div>
-              <h3 className="text-3xl font-bold text-white mb-2">Kit Completo</h3>
-              <div className="text-gray-400 line-through mb-1">De R$ 297</div>
-              <div className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] mb-8">
-                R$ 47,00
-              </div>
-              
-              <ul className="space-y-4 mb-10 text-gray-300">
-                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span className="font-semibold text-white">Todas as apostilas</span></li>
-                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Pack Instagram (+300 posts editáveis)</span></li>
-                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Certificado</span></li>
-                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Formulários profissionais</span></li>
-                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Contratos editáveis</span></li>
-                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span className="text-[#ff6b9d] font-bold">+3 bônus extras exclusivos</span></li>
-              </ul>
-
-              <button className="w-full bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-black text-lg py-5 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.6)] hover:scale-105 transition-transform duration-300 flex items-center justify-center gap-2">
-                QUERO ACESSO COMPLETO <ChevronRight className="w-5 h-5" />
-              </button>
-            </motion.div>
           </div>
         </div>
       </section>
