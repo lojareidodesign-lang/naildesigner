@@ -165,74 +165,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 3. APOSTILA PAGES CAROUSEL */}
-      <section className="py-20 bg-[#0d0009] relative overflow-hidden">
-        {/* Background glow */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#ff2e88] rounded-full mix-blend-screen filter blur-[180px] opacity-8" />
-        </div>
-
-        <div className="container mx-auto px-4 relative z-10 mb-12">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="text-center"
-          >
-            <span className="inline-block text-xs font-bold uppercase tracking-[0.3em] text-[#ff6b9d] mb-4 px-4 py-1.5 rounded-full border border-[#ff2e88]/30 bg-[#ff2e88]/10">
-              Conteúdo real
-            </span>
-            <h2 className="text-3xl md:text-5xl font-black font-serif text-white leading-tight mb-4">
-              Um pouquinho das páginas
-              <br />
-              <span className="bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#ff6b9d] text-transparent bg-clip-text">
-                das apostilas
-              </span>
-            </h2>
-            <p className="text-white/50 text-base md:text-lg max-w-xl mx-auto">
-              Material 100% profissional — visual de agência, conteúdo completo e totalmente editável no Canva.
-            </p>
-          </motion.div>
-        </div>
-
-        {/* Carousel track 1 — left to right */}
-        <div className="relative overflow-hidden mb-4">
-          <div className="flex gap-4 animate-[marquee_35s_linear_infinite]" style={{ width: "max-content" }}>
-            {[page01, page02, page03, page04, page05, page06, page07, page08, page09,
-              page01, page02, page03, page04, page05, page06, page07, page08, page09].map((img, i) => (
-              <div
-                key={i}
-                className="relative flex-none w-52 h-72 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10 hover:border-[#ff2e88]/50 transition-all duration-300 hover:scale-105 hover:shadow-[0_12px_40px_rgba(255,46,136,0.25)]"
-              >
-                <img src={img} alt={`Página da apostila ${(i % 9) + 1}`} className="w-full h-full object-cover object-top" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Carousel track 2 — right to left (offset) */}
-        <div className="relative overflow-hidden">
-          <div className="flex gap-4 animate-[marquee-reverse_40s_linear_infinite]" style={{ width: "max-content" }}>
-            {[page05, page06, page07, page08, page09, page01, page02, page03, page04,
-              page05, page06, page07, page08, page09, page01, page02, page03, page04].map((img, i) => (
-              <div
-                key={i}
-                className="relative flex-none w-52 h-72 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10 hover:border-[#ff2e88]/50 transition-all duration-300 hover:scale-105 hover:shadow-[0_12px_40px_rgba(255,46,136,0.25)]"
-              >
-                <img src={img} alt={`Página da apostila ${(i % 9) + 1}`} className="w-full h-full object-cover object-top" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Edge fade overlays */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#0d0009] to-transparent pointer-events-none z-10" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#0d0009] to-transparent pointer-events-none z-10" />
-      </section>
-
       {/* 4. BENEFITS SECTION */}
       <section className="py-24 bg-[#0d0009] relative overflow-hidden">
         {/* Background atmosphere */}
@@ -431,7 +363,7 @@ export default function LandingPage() {
                 name: "Juliana Martins",
                 avatar: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&crop=face",
                 location: "São Paulo, SP",
-                postImg: post01,
+                postImg: page01,
                 comment: "Gente… minhas alunas ficaram APAIXONADAS! 😭💅 As apostilas deixaram meu curso com cara de PREMIUM! Super completas, lindas e muito fáceis de editar. Vale cada centavo! 💖",
                 likes: 1247,
                 comments: 83,
@@ -442,7 +374,7 @@ export default function LandingPage() {
                 name: "Camila Souza",
                 avatar: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=80&h=80&fit=crop&crop=face",
                 location: "Belo Horizonte, MG",
-                postImg: post02,
+                postImg: page02,
                 comment: "Eu economizei HORAS criando material! 🕐 É só editar no Canva e fica tudo pronto, com a minha cara e super profissional! Minhas alunas amam e eu também! 🥰✨",
                 likes: 892,
                 comments: 61,
@@ -453,7 +385,7 @@ export default function LandingPage() {
                 name: "Fernanda Almeida",
                 avatar: "https://images.unsplash.com/photo-1589156229687-496a31ad1d1f?w=80&h=80&fit=crop&crop=face",
                 location: "Rio de Janeiro, RJ",
-                postImg: post03,
+                postImg: page03,
                 comment: "Melhor investimento que fiz pro meu curso! As apostilas são lindas, completas e 100% editáveis. Minhas alunas valorizam muito mais o material e meu curso ficou OUTRO NÍVEL! 🎉💖",
                 likes: 2561,
                 comments: 142,
@@ -541,6 +473,64 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* 7. APOSTILA PAGES CAROUSEL */}
+      <section className="py-20 bg-[#0d0009] relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#ff2e88] rounded-full mix-blend-screen filter blur-[180px] opacity-8" />
+        </div>
+
+        <div className="container mx-auto px-4 relative z-10 mb-12">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+            className="text-center"
+          >
+            <span className="inline-block text-xs font-bold uppercase tracking-[0.3em] text-[#ff6b9d] mb-4 px-4 py-1.5 rounded-full border border-[#ff2e88]/30 bg-[#ff2e88]/10">
+              Conteúdo real
+            </span>
+            <h2 className="text-3xl md:text-5xl font-black font-serif text-white leading-tight mb-4">
+              Um pouquinho das páginas
+              <br />
+              <span className="bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#ff6b9d] text-transparent bg-clip-text">
+                das apostilas
+              </span>
+            </h2>
+            <p className="text-white/50 text-base md:text-lg max-w-xl mx-auto">
+              Material 100% profissional — visual de agência, conteúdo completo e totalmente editável no Canva.
+            </p>
+          </motion.div>
+        </div>
+
+        <div className="relative overflow-hidden mb-4">
+          <div className="flex gap-4 animate-[marquee_35s_linear_infinite]" style={{ width: "max-content" }}>
+            {[page01, page02, page03, page04, page05, page06, page07, page08, page09,
+              page01, page02, page03, page04, page05, page06, page07, page08, page09].map((img, i) => (
+              <div key={i} className="relative flex-none w-52 h-72 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10 hover:border-[#ff2e88]/50 transition-all duration-300 hover:scale-105 hover:shadow-[0_12px_40px_rgba(255,46,136,0.25)]">
+                <img src={img} alt={`Página da apostila ${(i % 9) + 1}`} className="w-full h-full object-cover object-top" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative overflow-hidden">
+          <div className="flex gap-4 animate-[marquee-reverse_40s_linear_infinite]" style={{ width: "max-content" }}>
+            {[page05, page06, page07, page08, page09, page01, page02, page03, page04,
+              page05, page06, page07, page08, page09, page01, page02, page03, page04].map((img, i) => (
+              <div key={i} className="relative flex-none w-52 h-72 rounded-2xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.5)] border border-white/10 hover:border-[#ff2e88]/50 transition-all duration-300 hover:scale-105 hover:shadow-[0_12px_40px_rgba(255,46,136,0.25)]">
+                <img src={img} alt={`Página da apostila ${(i % 9) + 1}`} className="w-full h-full object-cover object-top" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#0d0009] to-transparent pointer-events-none z-10" />
+        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#0d0009] to-transparent pointer-events-none z-10" />
+      </section>
+
       {/* 8. TESTIMONIALS SECTION 2 */}
       <section className="py-20 bg-[#fafafa]">
         <div className="container mx-auto px-4 max-w-5xl">
@@ -564,7 +554,7 @@ export default function LandingPage() {
                 name: "Amanda Costa",
                 avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face",
                 location: "Curitiba, PR",
-                postImg: post04,
+                postImg: page04,
                 comment: "Menina eu tô apaixonada nessas apostilas 😭 Parecem material de curso caro demais! Compra sem medo gente, vale cada centavo! 💅",
                 likes: 743,
                 comments: 38,
@@ -575,7 +565,7 @@ export default function LandingPage() {
                 name: "Bianca Lima",
                 avatar: "https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?w=80&h=80&fit=crop&crop=face",
                 location: "Fortaleza, CE",
-                postImg: post05,
+                postImg: page05,
                 comment: "Minhas clientes começaram me valorizar muito mais. 💕 Todo mundo elogiou o material! Recomendo demais pra quem é instrutora! ⭐",
                 likes: 512,
                 comments: 29,
@@ -586,7 +576,7 @@ export default function LandingPage() {
                 name: "Larissa Santos",
                 avatar: "https://images.unsplash.com/photo-1558203728-00f45181dd84?w=80&h=80&fit=crop&crop=face",
                 location: "Porto Alegre, RS",
-                postImg: post06,
+                postImg: page06,
                 comment: "Tudo editável e muito fácil de mexer. Em 10 minutos já deixei com a minha cara! 🎨✨ Amei demais esse kit!",
                 likes: 631,
                 comments: 45,
