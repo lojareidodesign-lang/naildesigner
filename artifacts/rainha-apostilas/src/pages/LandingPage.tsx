@@ -143,9 +143,9 @@ export default function LandingPage() {
               </p>
             </motion.div>
             <motion.div variants={fadeInUp} className="pt-2">
-              <button className="w-full sm:w-auto bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-bold text-lg px-8 py-4 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.5)] hover:scale-105 transition-transform duration-300 animate-[pulse-glow_2s_infinite]">
+              <a href="#precos" className="inline-block w-full sm:w-auto bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-bold text-lg px-8 py-4 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.5)] hover:scale-105 transition-transform duration-300 animate-[pulse-glow_2s_infinite] text-center">
                 QUERO MEU KIT
-              </button>
+              </a>
             </motion.div>
             <motion.div
               variants={fadeInUp}
@@ -466,9 +466,9 @@ export default function LandingPage() {
           </div>
 
           <div className="text-center">
-            <button className="w-full sm:w-auto bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-bold text-lg px-10 py-5 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.4)] hover:scale-105 transition-transform duration-300 animate-[pulse-glow_2s_infinite]">
+            <a href="#precos" className="inline-block w-full sm:w-auto bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-bold text-lg px-10 py-5 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.4)] hover:scale-105 transition-transform duration-300 animate-[pulse-glow_2s_infinite] text-center">
               QUERO MEU KIT PREMIUM AGORA!
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -532,7 +532,7 @@ export default function LandingPage() {
       </section>
 
       {/* PRICING SECTION — moved here */}
-      <section className="py-24 bg-[#1a0011] relative overflow-hidden">
+      <section id="precos" className="py-24 bg-[#1a0011] relative overflow-hidden">
         <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#ff2e88]/10 to-transparent pointer-events-none" />
         
         <div className="container mx-auto px-4 relative z-10 max-w-6xl">
@@ -731,12 +731,11 @@ export default function LandingPage() {
             </h2>
           </motion.div>
           
-          <img src={img04} alt="Trust Banner" className="max-w-2xl w-full mx-auto rounded-2xl shadow-lg mb-16" />
 
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                title: "Garantia de 7 dias",
+                title: "Garantia de 30 dias",
                 desc: "Se não amar, devolvemos 100% do seu dinheiro",
                 icon: <Shield className="w-8 h-8 text-[#ff2e88]" />
               },
