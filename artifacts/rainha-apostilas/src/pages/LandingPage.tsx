@@ -560,7 +560,7 @@ export default function LandingPage() {
               <p className="text-gray-600 mb-8 border-b border-gray-100 pb-8">
                 Apenas as apostilas do kit básico
               </p>
-              <a href="https://pay.cakto.com.br/nh6qf6n_894610" target="_blank" rel="noopener noreferrer" className="block w-full border-2 border-[#ff2e88] text-[#ff2e88] font-bold py-4 rounded-full hover:bg-[#ff2e88] hover:text-white transition-colors duration-300 text-center">
+              <a href="https://pay.cakto.com.br/iu7f66t_894607" target="_blank" rel="noopener noreferrer" className="block w-full border-2 border-[#ff2e88] text-[#ff2e88] font-bold py-4 rounded-full hover:bg-[#ff2e88] hover:text-white transition-colors duration-300 text-center">
                 QUERO MEU KIT
               </a>
             </motion.div>
