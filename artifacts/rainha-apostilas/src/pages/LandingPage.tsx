@@ -680,6 +680,35 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* PRICE HIGHLIGHT */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4 max-w-xl">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+            className="flex flex-col items-center text-center"
+          >
+            <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#ff2e88]/70 mb-3">Kit Completo</span>
+            <div className="text-gray-400 line-through text-lg mb-1">De R$ 297,00</div>
+            <div className="text-7xl md:text-8xl font-black text-[#ff2e88] leading-none mb-2" style={{ fontFamily: "'Nunito', sans-serif" }}>
+              R$ 47
+              <span className="text-4xl md:text-5xl">,00</span>
+            </div>
+            <p className="text-gray-400 text-sm mb-8">Acesso imediato · Editável no Canva · Garantia de 30 dias</p>
+            <a
+              href="https://pay.cakto.com.br/nh6qf6n_894610"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-black text-lg px-12 py-5 rounded-full shadow-[0_0_24px_rgba(255,46,136,0.4)] hover:scale-105 transition-transform duration-300 animate-[pulse-glow_2s_infinite] text-center inline-block"
+            >
+              QUERO MEU KIT COMPLETO →
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
       {/* 12. FINAL CTA */}
       <section className="py-24 bg-[#0d0009] text-center relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,46,136,0.15)_0%,transparent_70%)]" />
