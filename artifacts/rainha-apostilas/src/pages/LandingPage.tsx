@@ -17,7 +17,7 @@ import {
   Bookmark,
   MoreHorizontal,
 } from "lucide-react";
-import heroImg from "@assets/01_1779399807280.png";
+import VSLPlayer from "@/components/VSLPlayer";
 
 import post01 from "@assets/05_1779401448333.jpg";
 import post02 from "@assets/09_1779401448334.jpg";
@@ -124,15 +124,12 @@ export default function LandingPage() {
 
             <motion.div
               variants={fadeInUp}
-              className="relative w-full max-w-lg animate-[float_6s_ease-in-out_infinite]"
+              className="relative w-full max-w-2xl"
             >
-              <div className="absolute inset-0 bg-[#ff2e88] filter blur-[60px] opacity-30 rounded-full" />
-              <img
-                src={heroImg}
-                alt="Kit de Apostilas Premium"
-                fetchPriority="high"
-                className="relative z-10 w-full mx-auto rounded-2xl shadow-2xl border border-white/10"
-              />
+              <div className="absolute -inset-4 bg-[#ff2e88] filter blur-[80px] opacity-20 rounded-3xl pointer-events-none" />
+              <div className="relative z-10">
+                <VSLPlayer />
+              </div>
             </motion.div>
 
             <motion.div variants={fadeInUp}>
