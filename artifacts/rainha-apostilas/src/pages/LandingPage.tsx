@@ -114,10 +114,11 @@ export default function LandingPage() {
           >
             <motion.div variants={fadeInUp} className="space-y-2">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-black font-serif leading-tight text-center">
-                <span className="block text-gray-300">Suas alunas enxergam</span>
-                <span className="block text-gray-300">valor no seu</span>
-                <span className="block bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] text-transparent bg-clip-text">
-                  material?
+                <span className="block bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#ff6b9d] text-transparent bg-clip-text">
+                  KIT COMPLETO DE
+                </span>
+                <span className="block text-white">
+                  APOSTILAS EDITÁVEIS
                 </span>
               </h1>
             </motion.div>
@@ -157,6 +158,56 @@ export default function LandingPage() {
                 <Shield className="w-4 h-4 text-[#ff6b9d]" /> Pagamento seguro
               </div>
             </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* PRICING CTA BUTTONS */}
+      <section className="py-16 bg-[#120009] relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,46,136,0.12),transparent_70%)] pointer-events-none" />
+        <div className="container mx-auto px-4 relative z-10 max-w-3xl">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          >
+            {/* Kit Básico */}
+            <a
+              href="https://pay.cakto.com.br/iu7f66t_894607"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative w-full sm:w-auto flex flex-col items-center justify-center px-8 py-5 rounded-2xl border-2 border-[#ff2e88]/60 bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all duration-300 hover:border-[#ff2e88] hover:shadow-[0_0_24px_rgba(255,46,136,0.3)]"
+            >
+              <span className="text-xs font-bold uppercase tracking-widest text-[#ff9dc4] mb-1">Kit Básico</span>
+              <span className="text-gray-400 line-through text-sm">De R$ 197</span>
+              <span className="text-3xl font-black text-white leading-tight">R$ 27<span className="text-lg">,00</span></span>
+              <span className="mt-3 text-sm font-bold text-[#ff2e88] group-hover:text-white transition-colors">QUERO ESSE KIT →</span>
+            </a>
+
+            <div className="hidden sm:flex flex-col items-center gap-1 text-gray-600">
+              <div className="w-px h-10 bg-[#ff2e88]/20" />
+              <span className="text-xs text-gray-500">ou</span>
+              <div className="w-px h-10 bg-[#ff2e88]/20" />
+            </div>
+            <span className="sm:hidden text-xs text-gray-500">ou</span>
+
+            {/* Kit Completo */}
+            <a
+              href="https://pay.cakto.com.br/nh6qf6n_894610"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative w-full sm:w-auto flex flex-col items-center justify-center px-8 py-5 rounded-2xl bg-gradient-to-b from-[#2d0020] to-[#1a0011] border-2 border-[#ff2e88] shadow-[0_0_32px_rgba(255,46,136,0.35)] hover:shadow-[0_0_48px_rgba(255,46,136,0.55)] hover:scale-105 transition-all duration-300 animate-[pulse-glow_3s_infinite]"
+            >
+              <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] text-white text-[10px] font-black uppercase tracking-widest px-4 py-1 rounded-full whitespace-nowrap shadow-lg">
+                🔥 MAIS VENDIDO
+              </span>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#ff9dc4] mb-1 mt-1">Kit Completo</span>
+              <span className="text-gray-400 line-through text-sm">De R$ 297</span>
+              <span className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] leading-tight">R$ 47<span className="text-lg">,00</span></span>
+              <span className="mt-3 text-sm font-black text-white">QUERO O KIT COMPLETO →</span>
+            </a>
           </motion.div>
         </div>
       </section>
