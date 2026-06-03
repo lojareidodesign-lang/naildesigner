@@ -115,10 +115,10 @@ export default function LandingPage() {
             <motion.div variants={fadeInUp} className="space-y-2">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-black font-serif leading-tight text-center">
                 <span className="block bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#ff6b9d] text-transparent bg-clip-text">
-                  KIT COMPLETO DE
+                  KIT COMPLETO
                 </span>
                 <span className="block text-white">
-                  APOSTILAS EDITÁVEIS
+                  APOSTILAS NAIL DESIGNER
                 </span>
               </h1>
             </motion.div>
@@ -641,123 +641,6 @@ export default function LandingPage() {
                 QUERO MEU KIT COMPLETO →
               </a>
             </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. TESTIMONIALS SECTION 2 */}
-      <section className="py-20 bg-[#fafafa]">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="text-center mb-12"
-          >
-            <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#ff2e88]/70">Mais resultados</span>
-            <h2 className="text-2xl md:text-3xl font-black font-serif mt-1 text-gray-900">
-              Elas já estão usando 💖
-            </h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-4">
-            {[
-              {
-                handle: "amanda.nails_br",
-                name: "Amanda Costa",
-                avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face",
-                location: "Curitiba, PR",
-                postImg: page04,
-                comment: "Menina eu tô apaixonada nessas apostilas 😭 Parecem material de curso caro demais! Compra sem medo gente, vale cada centavo! 💅",
-                likes: 743,
-                comments: 38,
-                time: "3 horas",
-              },
-              {
-                handle: "bianca_nail_art",
-                name: "Bianca Lima",
-                avatar: "https://images.unsplash.com/photo-1499952127939-9bbf5af6c51c?w=80&h=80&fit=crop&crop=face",
-                location: "Fortaleza, CE",
-                postImg: page05,
-                comment: "Minhas clientes começaram me valorizar muito mais. 💕 Todo mundo elogiou o material! Recomendo demais pra quem é instrutora! ⭐",
-                likes: 512,
-                comments: 29,
-                time: "6 horas",
-              },
-              {
-                handle: "larissa.designer.nail",
-                name: "Larissa Santos",
-                avatar: "https://images.unsplash.com/photo-1558203728-00f45181dd84?w=80&h=80&fit=crop&crop=face",
-                location: "Porto Alegre, RS",
-                postImg: page06,
-                comment: "Tudo editável e muito fácil de mexer. Em 10 minutos já deixei com a minha cara! 🎨✨ Amei demais esse kit!",
-                likes: 631,
-                comments: 45,
-                time: "12 horas",
-              },
-            ].map((p, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.12, duration: 0.5 }}
-                className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden"
-                style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}
-              >
-                {/* IG Header */}
-                <div className="flex items-center justify-between px-3 py-2.5">
-                  <div className="flex items-center gap-2.5">
-                    <div className="p-[2px] rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]">
-                      <div className="p-[2px] rounded-full bg-white">
-                        <img src={p.avatar} alt={p.name} loading="lazy" className="w-8 h-8 rounded-full object-cover" />
-                      </div>
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold text-gray-900 leading-tight">{p.handle}</p>
-                      <p className="text-[10px] text-gray-500 leading-tight">{p.location}</p>
-                    </div>
-                  </div>
-                  <MoreHorizontal className="w-5 h-5 text-gray-700" />
-                </div>
-
-                {/* Post Image */}
-                <div className="relative w-full aspect-square bg-gray-100 overflow-hidden">
-                  <img src={p.postImg} alt="post" loading="lazy" className="w-full h-full object-cover" />
-                </div>
-
-                {/* Action bar */}
-                <div className="px-3 pt-2.5 pb-1">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <div className="flex items-center gap-3.5">
-                      <Heart className="w-6 h-6 text-[#ff2e88] fill-[#ff2e88]" />
-                      <MessageCircle className="w-6 h-6 text-gray-800" />
-                      <Send className="w-6 h-6 text-gray-800" />
-                    </div>
-                    <Bookmark className="w-6 h-6 text-gray-800" />
-                  </div>
-                  <p className="text-xs font-bold text-gray-900 mb-1">
-                    {p.likes.toLocaleString("pt-BR")} curtidas
-                  </p>
-                  <p className="text-xs text-gray-900 leading-snug">
-                    <span className="font-bold mr-1">{p.handle}</span>
-                    {p.comment}
-                  </p>
-                  <p className="text-xs text-gray-400 mt-1 cursor-pointer hover:text-gray-600">
-                    Ver todos os {p.comments} comentários
-                  </p>
-                  <p className="text-[10px] text-gray-400 mt-1 uppercase tracking-wide">
-                    há {p.time}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2 px-3 py-2 border-t border-gray-100">
-                  <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#ff6b9d] to-[#ff2e88] flex-none" />
-                  <p className="text-xs text-gray-400 flex-1">Adicionar um comentário...</p>
-                </div>
-              </motion.div>
-            ))}
           </div>
         </div>
       </section>
