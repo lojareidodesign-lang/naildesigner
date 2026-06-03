@@ -113,12 +113,22 @@ export default function LandingPage() {
             className="flex flex-col items-center space-y-8 text-center"
           >
             <motion.div variants={fadeInUp} className="space-y-2">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black font-serif leading-tight text-center">
-                <span className="block bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#ff6b9d] text-transparent bg-clip-text">
-                  KIT COMPLETO
+              <h1 className="leading-tight text-center" style={{ fontFamily: "'Nunito', sans-serif" }}>
+                <span className="block text-3xl md:text-4xl lg:text-5xl font-extrabold text-white/80 tracking-wide">
+                  KIT COMPLETO · APOSTILAS
                 </span>
-                <span className="block text-white">
-                  APOSTILAS NAIL DESIGNER
+                <span
+                  className="block text-5xl md:text-6xl lg:text-7xl font-black tracking-tight"
+                  style={{
+                    fontFamily: "'Nunito', sans-serif",
+                    background: "linear-gradient(135deg, #ff9dc4 0%, #ff2e88 45%, #ff6b9d 100%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text",
+                    filter: "drop-shadow(0 0 24px rgba(255,46,136,0.55))",
+                  }}
+                >
+                  NAIL DESIGNER
                 </span>
               </h1>
             </motion.div>
