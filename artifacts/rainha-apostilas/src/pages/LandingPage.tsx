@@ -1,5 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import {
+  captureAndSaveUTMs,
+  trackViewContent,
+  goToCheckout,
+  CHECKOUT_BASIC,
+  CHECKOUT_COMPLETE,
+} from "@/lib/tracking";
 import {
   Lock,
   Shield,
@@ -27,6 +34,7 @@ export default function LandingPage() {
   const [timeLeft, setTimeLeft] = useState(15 * 60);
   const [activePopup, setActivePopup] = useState(0);
   const [popupReady, setPopupReady] = useState(false);
+  const pricingRef = useRef<HTMLElement>(null);
 
   const popups = [
     "✨ Amanda de São Paulo acabou de comprar",
@@ -35,6 +43,28 @@ export default function LandingPage() {
     "✨ Fernanda de Curitiba acabou de comprar",
     "💎 Isabela de Brasília garantiu o completo",
   ];
+
+  // ── Tracking: capture UTMs on mount ────────────────────────────────────────
+  useEffect(() => {
+    captureAndSaveUTMs();
+  }, []);
+
+  // ── Tracking: ViewContent when pricing section enters viewport ──────────────
+  useEffect(() => {
+    const el = pricingRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          trackViewContent();
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -169,7 +199,7 @@ export default function LandingPage() {
       </section>
 
       {/* PRICING SECTION */}
-      <section id="precos" className="py-24 bg-[#1a0011] relative overflow-hidden">
+      <section id="precos" ref={pricingRef} className="py-24 bg-[#1a0011] relative overflow-hidden">
         <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#ff2e88]/10 to-transparent pointer-events-none" />
         
         <div className="container mx-auto px-4 relative z-10 max-w-6xl">
@@ -197,9 +227,12 @@ export default function LandingPage() {
               <p className="text-gray-600 mb-8 border-b border-gray-100 pb-8">
                 Apenas as apostilas do kit básico
               </p>
-              <a href="https://pay.cakto.com.br/iu7f66t_894607" target="_blank" rel="noopener noreferrer" className="block w-full border-2 border-[#ff2e88] text-[#ff2e88] font-bold py-4 rounded-full hover:bg-[#ff2e88] hover:text-white transition-colors duration-300 text-center">
+              <button
+                onClick={() => goToCheckout(CHECKOUT_BASIC, 27)}
+                className="block w-full border-2 border-[#ff2e88] text-[#ff2e88] font-bold py-4 rounded-full hover:bg-[#ff2e88] hover:text-white transition-colors duration-300 text-center cursor-pointer"
+              >
                 QUERO MEU KIT
-              </a>
+              </button>
             </motion.div>
 
             {/* Premium Card */}
@@ -227,9 +260,12 @@ export default function LandingPage() {
                 <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span className="text-[#ff6b9d] font-bold">+3 bônus extras exclusivos</span></li>
               </ul>
 
-              <a href="https://pay.cakto.com.br/nh6qf6n_894610" target="_blank" rel="noopener noreferrer" className="block w-full bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-black text-lg py-5 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.6)] hover:scale-105 transition-transform duration-300 text-center">
+              <button
+                onClick={() => goToCheckout(CHECKOUT_COMPLETE, 47)}
+                className="block w-full bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-black text-lg py-5 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.6)] hover:scale-105 transition-transform duration-300 text-center cursor-pointer"
+              >
                 QUERO MEU KIT COMPLETO →
-              </a>
+              </button>
             </motion.div>
           </div>
         </div>
@@ -787,14 +823,12 @@ export default function LandingPage() {
               <span className="text-4xl md:text-5xl">,00</span>
             </div>
             <p className="text-gray-400 text-sm mb-8">Acesso imediato · Editável no Canva · Garantia de 30 dias</p>
-            <a
-              href="https://pay.cakto.com.br/nh6qf6n_894610"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-black text-lg px-12 py-5 rounded-full shadow-[0_0_24px_rgba(255,46,136,0.4)] hover:scale-105 transition-transform duration-300 animate-[pulse-glow_2s_infinite] text-center inline-block"
+            <button
+              onClick={() => goToCheckout(CHECKOUT_COMPLETE, 47)}
+              className="w-full sm:w-auto bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-black text-lg px-12 py-5 rounded-full shadow-[0_0_24px_rgba(255,46,136,0.4)] hover:scale-105 transition-transform duration-300 animate-[pulse-glow_2s_infinite] text-center cursor-pointer"
             >
               QUERO MEU KIT COMPLETO →
-            </a>
+            </button>
           </motion.div>
         </div>
       </section>

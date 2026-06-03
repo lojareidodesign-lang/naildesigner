@@ -13,15 +13,39 @@
     <meta name="twitter:title" content="Kit Apostilas Premium — Nail Designer" />
     <meta name="twitter:description" content="Apostilas editáveis no Canva para nail designers. Profissional, completo e com acesso imediato." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Preconnect for fonts -->
+
+    <!-- Preconnect for fonts & tracking -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Only the weights actually used: Nunito 800+900 for headings, Inter 400+600 for body -->
+    <link rel="preconnect" href="https://connect.facebook.net" />
+
+    <!-- Google Fonts — only used weights -->
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@800;900&display=swap" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript>
       <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Nunito:wght@800;900&display=swap" rel="stylesheet" />
     </noscript>
+
+    <!-- ── Meta Pixel ────────────────────────────────────────────────────── -->
+    <script>
+      !function(f,b,e,v,n,t,s){
+        if(f.fbq)return;
+        n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+        t=b.createElement(e);t.async=!0;
+        t.src=v;
+        s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)
+      }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init','2204686290362789');
+      fbq('track','PageView');
+    </script>
+    <!-- ── /Meta Pixel ───────────────────────────────────────────────────── -->
+
+    <!-- ── Utmify — UTM attribution ─────────────────────────────────────── -->
+    <script async src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-subids></script>
+    <!-- ── /Utmify ───────────────────────────────────────────────────────── -->
   </head>
   <body>
     <div id="root"></div>
