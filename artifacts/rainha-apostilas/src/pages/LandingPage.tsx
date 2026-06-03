@@ -409,8 +409,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 6. TESTIMONIALS SECTION 1 */}
-      <section className="py-20 bg-[#fafafa]">
+      {/* 6. WHATSAPP TESTIMONIALS */}
+      <section className="py-20 bg-[#f0f2f5]">
         <div className="container mx-auto px-4 max-w-5xl">
           <motion.div
             initial="hidden"
@@ -419,121 +419,119 @@ export default function LandingPage() {
             variants={fadeInUp}
             className="text-center mb-12"
           >
-            <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#ff2e88]/70">Avaliações reais</span>
+            <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#ff2e88]/70">O que dizem as clientes</span>
             <h2 className="text-3xl md:text-4xl font-black font-serif mt-1 text-gray-900">
-              Veja como essas instrutoras <span className="text-[#ff2e88]">transformaram</span> seus cursos!
+              Conversas <span className="text-[#ff2e88]">reais</span> no WhatsApp
             </h2>
-            <div className="flex justify-center gap-0.5 mt-3">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
-              ))}
-            </div>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-4 mb-12">
-            {[
+          <div className="grid md:grid-cols-3 gap-5 mb-12">
+            {([
               {
-                handle: "juliana.naildesigner",
-                name: "Juliana Martins",
+                name: "Juliana M.",
                 avatar: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&crop=face",
-                location: "São Paulo, SP",
-                postImg: page01,
-                comment: "Gente… minhas alunas ficaram APAIXONADAS! 😭💅 As apostilas deixaram meu curso com cara de PREMIUM! Super completas, lindas e muito fáceis de editar. Vale cada centavo! 💖",
-                likes: 1247,
-                comments: 83,
-                time: "2 horas",
+                online: "visto por último às 14h",
+                messages: [
+                  { from: "me",     text: "Oi, conseguiu acessar? 😊",        time: "14:02" },
+                  { from: "client", text: "Simmm 😍",                          time: "14:04" },
+                  { from: "client", text: "Abriu tudo certinho aqui",           time: "14:04" },
+                  { from: "client", text: "Já tô editando no Canva ❤️",        time: "14:05" },
+                ],
               },
               {
-                handle: "camila.nails_studio",
-                name: "Camila Souza",
+                name: "Camila S.",
                 avatar: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=80&h=80&fit=crop&crop=face",
-                location: "Belo Horizonte, MG",
-                postImg: page02,
-                comment: "Eu economizei HORAS criando material! 🕐 É só editar no Canva e fica tudo pronto, com a minha cara e super profissional! Minhas alunas amam e eu também! 🥰✨",
-                likes: 892,
-                comments: 61,
-                time: "5 horas",
+                online: "visto por último às 09h",
+                messages: [
+                  { from: "me",     text: "Deu certo o acesso?",               time: "09:11" },
+                  { from: "client", text: "Deu sim",                           time: "09:13" },
+                  { from: "client", text: "Achei que ia ser complicado mexer", time: "09:13" },
+                  { from: "client", text: "Mas é super fácil 😍",              time: "09:14" },
+                ],
               },
               {
-                handle: "fernanda_nail_art",
-                name: "Fernanda Almeida",
+                name: "Fernanda A.",
                 avatar: "https://images.unsplash.com/photo-1589156229687-496a31ad1d1f?w=80&h=80&fit=crop&crop=face",
-                location: "Rio de Janeiro, RJ",
-                postImg: page03,
-                comment: "Melhor investimento que fiz pro meu curso! As apostilas são lindas, completas e 100% editáveis. Minhas alunas valorizam muito mais o material e meu curso ficou OUTRO NÍVEL! 🎉💖",
-                likes: 2561,
-                comments: 142,
-                time: "1 dia",
+                online: "visto por último às 18h",
+                messages: [
+                  { from: "me",     text: "O que achou das apostilas?",                   time: "18:22" },
+                  { from: "client", text: "Nossa eu amei ❤️",                             time: "18:25" },
+                  { from: "client", text: "Ficaram muito mais bonitas que as que eu fazia", time: "18:25" },
+                  { from: "client", text: "Valeu muito a pena",                           time: "18:26" },
+                ],
               },
-            ].map((p, i) => (
+            ] as { name: string; avatar: string; online: string; messages: { from: string; text: string; time: string }[] }[]).map((chat, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.12, duration: 0.5 }}
-                className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden"
+                className="rounded-2xl overflow-hidden shadow-lg"
                 style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}
               >
-                {/* IG Header */}
-                <div className="flex items-center justify-between px-3 py-2.5">
-                  <div className="flex items-center gap-2.5">
-                    {/* Avatar with IG gradient ring */}
-                    <div className="p-[2px] rounded-full bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]">
-                      <div className="p-[2px] rounded-full bg-white">
-                        <img src={p.avatar} alt={p.name} loading="lazy" className="w-8 h-8 rounded-full object-cover" />
+                {/* WA Header */}
+                <div className="flex items-center gap-3 px-4 py-3" style={{ background: "#075e54" }}>
+                  <img
+                    src={chat.avatar}
+                    alt={chat.name}
+                    loading="lazy"
+                    className="w-9 h-9 rounded-full object-cover border-2 border-white/20"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-white text-sm font-semibold leading-tight">{chat.name}</p>
+                    <p className="text-white/60 text-[10px] leading-tight truncate">{chat.online}</p>
+                  </div>
+                  {/* dots */}
+                  <div className="flex flex-col gap-[3px] opacity-70">
+                    {[0,1,2].map(d => <div key={d} className="w-1 h-1 rounded-full bg-white" />)}
+                  </div>
+                </div>
+
+                {/* WA Chat background */}
+                <div
+                  className="px-3 py-4 flex flex-col gap-1.5 min-h-[200px]"
+                  style={{
+                    background: "#e5ddd5",
+                    backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='300' height='300' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='300' height='300' fill='%23e5ddd5' opacity='0.95'/%3E%3C/svg%3E\")",
+                  }}
+                >
+                  {chat.messages.map((msg, j) => (
+                    <div key={j} className={`flex ${msg.from === "me" ? "justify-end" : "justify-start"}`}>
+                      <div
+                        className="relative max-w-[80%] px-3 py-1.5 rounded-lg text-[13px] leading-snug shadow-sm"
+                        style={{
+                          background: msg.from === "me" ? "#dcf8c6" : "#ffffff",
+                          borderRadius: msg.from === "me"
+                            ? "12px 2px 12px 12px"
+                            : "2px 12px 12px 12px",
+                        }}
+                      >
+                        <span className="text-gray-800">{msg.text}</span>
+                        <span className="inline-flex items-center gap-0.5 ml-2 float-right mt-1">
+                          <span className="text-[10px] text-gray-400">{msg.time}</span>
+                          {msg.from === "me" && (
+                            <svg width="14" height="9" viewBox="0 0 16 11" fill="none" className="ml-0.5">
+                              <path d="M1 5.5L5 9.5L11 1" stroke="#53bdeb" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                              <path d="M5 5.5L9 9.5L15 1" stroke="#53bdeb" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                            </svg>
+                          )}
+                        </span>
                       </div>
                     </div>
-                    <div>
-                      <p className="text-xs font-bold text-gray-900 leading-tight">{p.handle}</p>
-                      <p className="text-[10px] text-gray-500 leading-tight">{p.location}</p>
-                    </div>
+                  ))}
+                </div>
+
+                {/* WA Input bar */}
+                <div className="flex items-center gap-2 px-3 py-2 bg-[#f0f0f0] border-t border-gray-200">
+                  <div className="flex-1 bg-white rounded-full px-4 py-1.5 text-[12px] text-gray-400">
+                    Mensagem
                   </div>
-                  <MoreHorizontal className="w-5 h-5 text-gray-700" />
-                </div>
-
-                {/* Post Image */}
-                <div className="relative w-full aspect-square bg-gray-100 overflow-hidden">
-                  <img src={p.postImg} alt="post" loading="lazy" className="w-full h-full object-cover" />
-                </div>
-
-                {/* Action bar */}
-                <div className="px-3 pt-2.5 pb-1">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <div className="flex items-center gap-3.5">
-                      <Heart className="w-6 h-6 text-[#ff2e88] fill-[#ff2e88]" />
-                      <MessageCircle className="w-6 h-6 text-gray-800" />
-                      <Send className="w-6 h-6 text-gray-800" />
-                    </div>
-                    <Bookmark className="w-6 h-6 text-gray-800" />
+                  <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "#075e54" }}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                      <path d="M2 21l21-9L2 3v7l15 2-15 2z"/>
+                    </svg>
                   </div>
-
-                  {/* Likes */}
-                  <p className="text-xs font-bold text-gray-900 mb-1">
-                    {p.likes.toLocaleString("pt-BR")} curtidas
-                  </p>
-
-                  {/* Caption */}
-                  <p className="text-xs text-gray-900 leading-snug">
-                    <span className="font-bold mr-1">{p.handle}</span>
-                    {p.comment}
-                  </p>
-
-                  {/* Comments link */}
-                  <p className="text-xs text-gray-400 mt-1 cursor-pointer hover:text-gray-600">
-                    Ver todos os {p.comments} comentários
-                  </p>
-
-                  {/* Time */}
-                  <p className="text-[10px] text-gray-400 mt-1 uppercase tracking-wide">
-                    há {p.time}
-                  </p>
-                </div>
-
-                {/* Comment input */}
-                <div className="flex items-center gap-2 px-3 py-2 border-t border-gray-100">
-                  <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#ff6b9d] to-[#ff2e88] flex-none" />
-                  <p className="text-xs text-gray-400 flex-1">Adicionar um comentário...</p>
                 </div>
               </motion.div>
             ))}
