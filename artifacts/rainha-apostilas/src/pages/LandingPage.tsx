@@ -172,53 +172,70 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* PRICING CTA BUTTONS */}
-      <section className="py-16 bg-[#120009] relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,46,136,0.12),transparent_70%)] pointer-events-none" />
-        <div className="container mx-auto px-4 relative z-10 max-w-3xl">
-          <motion.div
+      {/* PRICING SECTION */}
+      <section id="precos" className="py-24 bg-[#1a0011] relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#ff2e88]/10 to-transparent pointer-events-none" />
+        
+        <div className="container mx-auto px-4 relative z-10 max-w-6xl">
+          <motion.h2
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeInUp}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            className="text-4xl md:text-5xl font-bold font-serif text-center mb-16 text-white"
           >
-            {/* Kit Básico */}
-            <a
-              href="https://pay.cakto.com.br/iu7f66t_894607"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative w-full sm:w-auto flex flex-col items-center justify-center px-8 py-5 rounded-2xl border-2 border-[#ff2e88]/60 bg-white/5 hover:bg-white/10 backdrop-blur-sm transition-all duration-300 hover:border-[#ff2e88] hover:shadow-[0_0_24px_rgba(255,46,136,0.3)]"
-            >
-              <span className="text-xs font-bold uppercase tracking-widest text-[#ff9dc4] mb-1">Kit Básico</span>
-              <span className="text-gray-400 line-through text-sm">De R$ 197</span>
-              <span className="text-3xl font-black text-white leading-tight">R$ 27<span className="text-lg">,00</span></span>
-              <span className="mt-3 text-sm font-bold text-[#ff2e88] group-hover:text-white transition-colors">QUERO ESSE KIT →</span>
-            </a>
+            Escolha sua versão
+          </motion.h2>
 
-            <div className="hidden sm:flex flex-col items-center gap-1 text-gray-600">
-              <div className="w-px h-10 bg-[#ff2e88]/20" />
-              <span className="text-xs text-gray-500">ou</span>
-              <div className="w-px h-10 bg-[#ff2e88]/20" />
-            </div>
-            <span className="sm:hidden text-xs text-gray-500">ou</span>
-
-            {/* Kit Completo */}
-            <a
-              href="https://pay.cakto.com.br/nh6qf6n_894610"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative w-full sm:w-auto flex flex-col items-center justify-center px-8 py-5 rounded-2xl bg-gradient-to-b from-[#2d0020] to-[#1a0011] border-2 border-[#ff2e88] shadow-[0_0_32px_rgba(255,46,136,0.35)] hover:shadow-[0_0_48px_rgba(255,46,136,0.55)] hover:scale-105 transition-all duration-300 animate-[pulse-glow_3s_infinite]"
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            {/* Basic Card */}
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="bg-white rounded-3xl p-8 shadow-xl order-2 md:order-1 relative z-10"
             >
-              <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] text-white text-[10px] font-black uppercase tracking-widest px-4 py-1 rounded-full whitespace-nowrap shadow-lg">
+              <h3 className="text-2xl font-bold text-gray-900 mb-2">Kit Básico</h3>
+              <div className="text-gray-400 line-through mb-1">De R$ 197</div>
+              <div className="text-4xl font-bold text-[#ff2e88] mb-6">R$ 27,00</div>
+              <p className="text-gray-600 mb-8 border-b border-gray-100 pb-8">
+                Apenas as apostilas do kit básico
+              </p>
+              <a href="https://pay.cakto.com.br/iu7f66t_894607" target="_blank" rel="noopener noreferrer" className="block w-full border-2 border-[#ff2e88] text-[#ff2e88] font-bold py-4 rounded-full hover:bg-[#ff2e88] hover:text-white transition-colors duration-300 text-center">
+                QUERO MEU KIT
+              </a>
+            </motion.div>
+
+            {/* Premium Card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              className="bg-gradient-to-b from-[#2d0020] to-[#1a0011] rounded-3xl p-10 shadow-[0_0_40px_rgba(255,46,136,0.3)] border border-[#ff2e88] relative order-1 md:order-2 z-20 md:-ml-4 transform md:scale-105 animate-[pulse-glow_3s_infinite]"
+            >
+              <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] text-white font-bold px-6 py-2 rounded-full shadow-lg whitespace-nowrap">
                 🔥 MAIS VENDIDO
-              </span>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#ff9dc4] mb-1 mt-1">Kit Completo</span>
-              <span className="text-gray-400 line-through text-sm">De R$ 297</span>
-              <span className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] leading-tight">R$ 47<span className="text-lg">,00</span></span>
-              <span className="mt-3 text-sm font-black text-white">QUERO O KIT COMPLETO →</span>
-            </a>
-          </motion.div>
+              </div>
+              <h3 className="text-3xl font-bold text-white mb-2">Kit Completo</h3>
+              <div className="text-gray-400 line-through mb-1">De R$ 297</div>
+              <div className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] mb-8">
+                R$ 47,00
+              </div>
+              
+              <ul className="space-y-4 mb-10 text-gray-300">
+                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span className="font-semibold text-white">Todas as apostilas</span></li>
+                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Pack Instagram (+300 posts editáveis)</span></li>
+                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Certificado</span></li>
+                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Formulários profissionais</span></li>
+                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Contratos editáveis</span></li>
+                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span className="text-[#ff6b9d] font-bold">+3 bônus extras exclusivos</span></li>
+              </ul>
+
+              <a href="https://pay.cakto.com.br/nh6qf6n_894610" target="_blank" rel="noopener noreferrer" className="block w-full bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-black text-lg py-5 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.6)] hover:scale-105 transition-transform duration-300 text-center">
+                QUERO MEU KIT COMPLETO →
+              </a>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -588,72 +605,6 @@ export default function LandingPage() {
         <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#0d0009] to-transparent pointer-events-none z-10" />
       </section>
 
-      {/* PRICING SECTION — moved here */}
-      <section id="precos" className="py-24 bg-[#1a0011] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#ff2e88]/10 to-transparent pointer-events-none" />
-        
-        <div className="container mx-auto px-4 relative z-10 max-w-6xl">
-          <motion.h2
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="text-4xl md:text-5xl font-bold font-serif text-center mb-16 text-white"
-          >
-            Escolha sua versão
-          </motion.h2>
-
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-            {/* Basic Card */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="bg-white rounded-3xl p-8 shadow-xl order-2 md:order-1 relative z-10"
-            >
-              <h3 className="text-2xl font-bold text-gray-900 mb-2">Kit Básico</h3>
-              <div className="text-gray-400 line-through mb-1">De R$ 197</div>
-              <div className="text-4xl font-bold text-[#ff2e88] mb-6">R$ 27,00</div>
-              <p className="text-gray-600 mb-8 border-b border-gray-100 pb-8">
-                Apenas as apostilas do kit básico
-              </p>
-              <a href="https://pay.cakto.com.br/iu7f66t_894607" target="_blank" rel="noopener noreferrer" className="block w-full border-2 border-[#ff2e88] text-[#ff2e88] font-bold py-4 rounded-full hover:bg-[#ff2e88] hover:text-white transition-colors duration-300 text-center">
-                QUERO MEU KIT
-              </a>
-            </motion.div>
-
-            {/* Premium Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="bg-gradient-to-b from-[#2d0020] to-[#1a0011] rounded-3xl p-10 shadow-[0_0_40px_rgba(255,46,136,0.3)] border border-[#ff2e88] relative order-1 md:order-2 z-20 md:-ml-4 transform md:scale-105 animate-[pulse-glow_3s_infinite]"
-            >
-              <div className="absolute -top-5 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] text-white font-bold px-6 py-2 rounded-full shadow-lg whitespace-nowrap">
-                🔥 MAIS VENDIDO
-              </div>
-              <h3 className="text-3xl font-bold text-white mb-2">Kit Completo</h3>
-              <div className="text-gray-400 line-through mb-1">De R$ 297</div>
-              <div className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] mb-8">
-                R$ 47,00
-              </div>
-              
-              <ul className="space-y-4 mb-10 text-gray-300">
-                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span className="font-semibold text-white">Todas as apostilas</span></li>
-                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Pack Instagram (+300 posts editáveis)</span></li>
-                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Certificado</span></li>
-                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Formulários profissionais</span></li>
-                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span>Contratos editáveis</span></li>
-                <li className="flex items-center gap-3"><CheckCircle2 className="w-6 h-6 text-[#ff2e88] flex-shrink-0" /> <span className="text-[#ff6b9d] font-bold">+3 bônus extras exclusivos</span></li>
-              </ul>
-
-              <a href="https://pay.cakto.com.br/nh6qf6n_894610" target="_blank" rel="noopener noreferrer" className="block w-full bg-gradient-to-r from-[#ff6b9d] via-[#ff2e88] to-[#c1005b] text-white font-black text-lg py-5 rounded-full shadow-[0_0_20px_rgba(255,46,136,0.6)] hover:scale-105 transition-transform duration-300 text-center">
-                QUERO MEU KIT COMPLETO →
-              </a>
-            </motion.div>
-          </div>
-        </div>
-      </section>
 
       {/* 9. TRUST / SECURITY */}
       <section className="py-20 bg-white">
