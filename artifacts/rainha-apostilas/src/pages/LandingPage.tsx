@@ -239,6 +239,66 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* 5. HOW IT WORKS */}
+      <section className="py-14 bg-white border-y border-gray-100">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+            className="text-center mb-10"
+          >
+            <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#ff2e88]/70">Simples assim</span>
+            <h2 className="text-2xl md:text-3xl font-black font-serif mt-1 text-gray-900">
+              Como funciona?
+            </h2>
+          </motion.div>
+
+          <div className="flex flex-col md:flex-row items-center md:items-start gap-0 md:gap-0 max-w-3xl mx-auto">
+            {[
+              { step: "01", title: "Receba no e-mail", desc: "Acesso imediato após a compra", icon: <Mail className="w-5 h-5" /> },
+              { step: "02", title: "Edite no Canva", desc: "Personalize com sua marca", icon: <Star className="w-5 h-5" /> },
+              { step: "03", title: "Use nas suas aulas", desc: "Imprima ou envie digital — material que impressiona", icon: <Crown className="w-5 h-5" /> },
+            ].map((item, i) => (
+              <div key={i} className="flex md:flex-col items-center md:items-center flex-1 w-full">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.15, duration: 0.5 }}
+                  className="flex md:flex-col items-center gap-4 md:gap-0 md:text-center w-full md:w-auto px-4 py-4 md:py-0"
+                >
+                  {/* Step bubble */}
+                  <div className="relative flex-none">
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#ff6b9d] to-[#ff2e88] flex items-center justify-center text-white shadow-[0_4px_18px_rgba(255,46,136,0.35)]">
+                      {item.icon}
+                    </div>
+                    <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-white border-2 border-[#ff2e88] text-[10px] font-black text-[#ff2e88] flex items-center justify-center leading-none">
+                      {i + 1}
+                    </span>
+                  </div>
+                  {/* Text */}
+                  <div className="md:mt-4 text-left md:text-center">
+                    <p className="font-black text-gray-900 text-base leading-tight">{item.title}</p>
+                    <p className="text-xs text-gray-400 mt-0.5">{item.desc}</p>
+                  </div>
+                </motion.div>
+
+                {/* Connector — hidden on last */}
+                {i < 2 && (
+                  <div className="hidden md:flex flex-1 items-center justify-center px-2 self-start mt-7">
+                    <div className="w-full h-px bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] opacity-30 relative">
+                      <ChevronRight className="w-4 h-4 text-[#ff2e88] absolute -right-2 -top-2" />
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 4. BENEFITS SECTION */}
       <section className="py-24 bg-[#0d0009] relative overflow-hidden">
         {/* Background atmosphere */}
@@ -344,66 +404,6 @@ export default function LandingPage() {
                   <div className={`mt-6 h-0.5 w-0 group-hover:w-full bg-gradient-to-r ${benefit.accent} rounded-full transition-all duration-500`} />
                 </div>
               </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. HOW IT WORKS */}
-      <section className="py-14 bg-white border-y border-gray-100">
-        <div className="container mx-auto px-4 max-w-4xl">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="text-center mb-10"
-          >
-            <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#ff2e88]/70">Simples assim</span>
-            <h2 className="text-2xl md:text-3xl font-black font-serif mt-1 text-gray-900">
-              Como funciona?
-            </h2>
-          </motion.div>
-
-          <div className="flex flex-col md:flex-row items-center md:items-start gap-0 md:gap-0 max-w-3xl mx-auto">
-            {[
-              { step: "01", title: "Receba no e-mail", desc: "Acesso imediato após a compra", icon: <Mail className="w-5 h-5" /> },
-              { step: "02", title: "Edite no Canva", desc: "Personalize com sua marca", icon: <Star className="w-5 h-5" /> },
-              { step: "03", title: "Use nas suas aulas", desc: "Imprima ou envie digital — material que impressiona", icon: <Crown className="w-5 h-5" /> },
-            ].map((item, i) => (
-              <div key={i} className="flex md:flex-col items-center md:items-center flex-1 w-full">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.15, duration: 0.5 }}
-                  className="flex md:flex-col items-center gap-4 md:gap-0 md:text-center w-full md:w-auto px-4 py-4 md:py-0"
-                >
-                  {/* Step bubble */}
-                  <div className="relative flex-none">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#ff6b9d] to-[#ff2e88] flex items-center justify-center text-white shadow-[0_4px_18px_rgba(255,46,136,0.35)]">
-                      {item.icon}
-                    </div>
-                    <span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-white border-2 border-[#ff2e88] text-[10px] font-black text-[#ff2e88] flex items-center justify-center leading-none">
-                      {i + 1}
-                    </span>
-                  </div>
-                  {/* Text */}
-                  <div className="md:mt-4 text-left md:text-center">
-                    <p className="font-black text-gray-900 text-base leading-tight">{item.title}</p>
-                    <p className="text-xs text-gray-400 mt-0.5">{item.desc}</p>
-                  </div>
-                </motion.div>
-
-                {/* Connector — hidden on last */}
-                {i < 2 && (
-                  <div className="hidden md:flex flex-1 items-center justify-center px-2 self-start mt-7">
-                    <div className="w-full h-px bg-gradient-to-r from-[#ff6b9d] to-[#ff2e88] opacity-30 relative">
-                      <ChevronRight className="w-4 h-4 text-[#ff2e88] absolute -right-2 -top-2" />
-                    </div>
-                  </div>
-                )}
-              </div>
             ))}
           </div>
         </div>
