@@ -6,25 +6,13 @@ import {
   Zap,
   Star,
   CheckCircle2,
-  ThumbsUp,
-  MessageCircle,
   Crown,
   ChevronRight,
   Diamond,
   Mail,
-  Heart,
-  Send,
-  Bookmark,
-  MoreHorizontal,
 } from "lucide-react";
 import VSLPlayer from "@/components/VSLPlayer";
 
-import post01 from "@assets/05_1779401448333.jpg";
-import post02 from "@assets/09_1779401448334.jpg";
-import post03 from "@assets/19_1779401448335.jpg";
-import post04 from "@assets/28_1779401448335.jpg";
-import post05 from "@assets/33_1779401448336.jpg";
-import post06 from "@assets/221_1779401448337.jpg";
 import page01 from "@assets/01_1779401666256.jpg";
 import page02 from "@assets/09_1779401666257.jpg";
 import page03 from "@assets/12_1779401666258.jpg";
@@ -38,6 +26,7 @@ import page09 from "@assets/221_1779401666261.jpg";
 export default function LandingPage() {
   const [timeLeft, setTimeLeft] = useState(15 * 60);
   const [activePopup, setActivePopup] = useState(0);
+  const [popupReady, setPopupReady] = useState(false);
 
   const popups = [
     "✨ Amanda de São Paulo acabou de comprar",
@@ -54,12 +43,19 @@ export default function LandingPage() {
     return () => clearInterval(timer);
   }, []);
 
+  // Defer popup until page is idle (3 s after load)
   useEffect(() => {
+    const delay = setTimeout(() => setPopupReady(true), 3000);
+    return () => clearTimeout(delay);
+  }, []);
+
+  useEffect(() => {
+    if (!popupReady) return;
     const popupTimer = setInterval(() => {
       setActivePopup((prev) => (prev + 1) % popups.length);
     }, 4000);
     return () => clearInterval(popupTimer);
-  }, []);
+  }, [popupReady]);
 
   const minutes = Math.floor(timeLeft / 60);
   const seconds = timeLeft % 60;
@@ -77,7 +73,7 @@ export default function LandingPage() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
+        staggerChildren: 0.1,
       },
     },
   };
@@ -100,9 +96,9 @@ export default function LandingPage() {
 
       {/* 2. HERO SECTION */}
       <section className="relative pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden bg-[#1a0011] text-white">
-        {/* Glow Blobs */}
-        <div className="absolute top-20 left-10 w-64 h-64 bg-[#ff2e88] rounded-full mix-blend-screen filter blur-[100px] opacity-30 animate-[float_6s_ease-in-out_infinite]" />
-        <div className="absolute bottom-10 right-10 w-80 h-80 bg-[#c1005b] rounded-full mix-blend-screen filter blur-[120px] opacity-40 animate-[float_8s_ease-in-out_infinite_reverse]" />
+        {/* Glow Blobs — static (no animation = better INP/CLS) */}
+        <div className="absolute top-20 left-10 w-64 h-64 bg-[#ff2e88] rounded-full mix-blend-screen filter blur-[100px] opacity-30 pointer-events-none" />
+        <div className="absolute bottom-10 right-10 w-80 h-80 bg-[#c1005b] rounded-full mix-blend-screen filter blur-[120px] opacity-40 pointer-events-none" />
 
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
@@ -304,8 +300,8 @@ export default function LandingPage() {
         {/* Background atmosphere */}
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-[#ff2e88] rounded-full mix-blend-screen filter blur-[160px] opacity-10" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#c1005b] rounded-full mix-blend-screen filter blur-[120px] opacity-15 animate-[float_10s_ease-in-out_infinite]" />
-          <div className="absolute bottom-0 right-0 w-80 h-80 bg-[#ff6b9d] rounded-full mix-blend-screen filter blur-[120px] opacity-10 animate-[float_8s_ease-in-out_infinite_reverse]" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#c1005b] rounded-full mix-blend-screen filter blur-[120px] opacity-15 pointer-events-none" />
+          <div className="absolute bottom-0 right-0 w-80 h-80 bg-[#ff6b9d] rounded-full mix-blend-screen filter blur-[120px] opacity-10 pointer-events-none" />
           {/* Subtle grid */}
           <div className="absolute inset-0 opacity-[0.03]" style={{backgroundImage:"linear-gradient(rgba(255,46,136,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,46,136,1) 1px,transparent 1px)", backgroundSize:"60px 60px"}} />
         </div>
@@ -445,7 +441,7 @@ export default function LandingPage() {
               {/* WA header */}
               <div style={{ background: "#075e54", display: "flex", alignItems: "center", padding: "8px 10px 10px", gap: "9px" }}>
                 <svg width="10" height="17" viewBox="0 0 10 17" fill="none"><path d="M8.5 1.5L2 8.5L8.5 15.5" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&crop=face" alt="" style={{ width: 38, height: 38, borderRadius: "50%", objectFit: "cover" }} />
+                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&crop=face" alt="" loading="lazy" decoding="async" style={{ width: 38, height: 38, borderRadius: "50%", objectFit: "cover" }} />
                 <div style={{ flex: 1 }}>
                   <div style={{ color: "#fff", fontSize: "15px", fontWeight: 600, lineHeight: 1.2 }}>Juliana M.</div>
                   <div style={{ color: "rgba(255,255,255,0.72)", fontSize: "11.5px" }}>online</div>
@@ -525,7 +521,7 @@ export default function LandingPage() {
               </div>
               <div style={{ background: "#075e54", display: "flex", alignItems: "center", padding: "8px 10px 10px", gap: "9px" }}>
                 <svg width="10" height="17" viewBox="0 0 10 17" fill="none"><path d="M8.5 1.5L2 8.5L8.5 15.5" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=80&h=80&fit=crop&crop=face" alt="" style={{ width: 38, height: 38, borderRadius: "50%", objectFit: "cover" }} />
+                <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=80&h=80&fit=crop&crop=face" alt="" loading="lazy" decoding="async" style={{ width: 38, height: 38, borderRadius: "50%", objectFit: "cover" }} />
                 <div style={{ flex: 1 }}>
                   <div style={{ color: "#fff", fontSize: "15px", fontWeight: 600, lineHeight: 1.2 }}>Camila S.</div>
                   <div style={{ color: "rgba(255,255,255,0.72)", fontSize: "11.5px" }}>online</div>
@@ -594,7 +590,7 @@ export default function LandingPage() {
               </div>
               <div style={{ background: "#075e54", display: "flex", alignItems: "center", padding: "8px 10px 10px", gap: "9px" }}>
                 <svg width="10" height="17" viewBox="0 0 10 17" fill="none"><path d="M8.5 1.5L2 8.5L8.5 15.5" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                <img src="https://images.unsplash.com/photo-1589156229687-496a31ad1d1f?w=80&h=80&fit=crop&crop=face" alt="" style={{ width: 38, height: 38, borderRadius: "50%", objectFit: "cover" }} />
+                <img src="https://images.unsplash.com/photo-1589156229687-496a31ad1d1f?w=80&h=80&fit=crop&crop=face" alt="" loading="lazy" decoding="async" style={{ width: 38, height: 38, borderRadius: "50%", objectFit: "cover" }} />
                 <div style={{ flex: 1 }}>
                   <div style={{ color: "#fff", fontSize: "15px", fontWeight: 600, lineHeight: 1.2 }}>Fernanda A.</div>
                   <div style={{ color: "rgba(255,255,255,0.72)", fontSize: "11.5px" }}>visto por último às 18h</div>
@@ -839,7 +835,8 @@ export default function LandingPage() {
 
       {/* FLOATING ELEMENTS */}
       
-      {/* Purchase Popup */}
+      {/* Purchase Popup — deferred 3 s after load */}
+      {popupReady && (
       <div className="fixed bottom-6 left-4 z-50 pointer-events-none max-w-[280px]">
         <AnimatePresence mode="wait">
           <motion.div
@@ -874,6 +871,7 @@ export default function LandingPage() {
           </motion.div>
         </AnimatePresence>
       </div>
+      )}
 
     </div>
   );
