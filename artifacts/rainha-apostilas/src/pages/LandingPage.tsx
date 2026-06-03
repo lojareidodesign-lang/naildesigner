@@ -410,7 +410,7 @@ export default function LandingPage() {
       </section>
 
       {/* 6. WHATSAPP TESTIMONIALS */}
-      <section className="py-20 bg-[#f0f2f5]">
+      <section className="py-20 bg-[#111b21]">
         <div className="container mx-auto px-4 max-w-5xl">
           <motion.div
             initial="hidden"
@@ -420,121 +420,217 @@ export default function LandingPage() {
             className="text-center mb-12"
           >
             <span className="text-xs font-bold uppercase tracking-[0.3em] text-[#ff2e88]/70">O que dizem as clientes</span>
-            <h2 className="text-3xl md:text-4xl font-black font-serif mt-1 text-gray-900">
+            <h2 className="text-3xl md:text-4xl font-black font-serif mt-1 text-white">
               Conversas <span className="text-[#ff2e88]">reais</span> no WhatsApp
             </h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-5 mb-12">
-            {([
-              {
-                name: "Juliana M.",
-                avatar: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&crop=face",
-                online: "visto por último às 14h",
-                messages: [
-                  { from: "me",     text: "Oi, conseguiu acessar? 😊",        time: "14:02" },
-                  { from: "client", text: "Simmm 😍",                          time: "14:04" },
-                  { from: "client", text: "Abriu tudo certinho aqui",           time: "14:04" },
-                  { from: "client", text: "Já tô editando no Canva ❤️",        time: "14:05" },
-                ],
-              },
-              {
-                name: "Camila S.",
-                avatar: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=80&h=80&fit=crop&crop=face",
-                online: "visto por último às 09h",
-                messages: [
-                  { from: "me",     text: "Deu certo o acesso?",               time: "09:11" },
-                  { from: "client", text: "Deu sim",                           time: "09:13" },
-                  { from: "client", text: "Achei que ia ser complicado mexer", time: "09:13" },
-                  { from: "client", text: "Mas é super fácil 😍",              time: "09:14" },
-                ],
-              },
-              {
-                name: "Fernanda A.",
-                avatar: "https://images.unsplash.com/photo-1589156229687-496a31ad1d1f?w=80&h=80&fit=crop&crop=face",
-                online: "visto por último às 18h",
-                messages: [
-                  { from: "me",     text: "O que achou das apostilas?",                   time: "18:22" },
-                  { from: "client", text: "Nossa eu amei ❤️",                             time: "18:25" },
-                  { from: "client", text: "Ficaram muito mais bonitas que as que eu fazia", time: "18:25" },
-                  { from: "client", text: "Valeu muito a pena",                           time: "18:26" },
-                ],
-              },
-            ] as { name: string; avatar: string; online: string; messages: { from: string; text: string; time: string }[] }[]).map((chat, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.12, duration: 0.5 }}
-                className="rounded-2xl overflow-hidden shadow-lg"
-                style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}
-              >
-                {/* WA Header */}
-                <div className="flex items-center gap-3 px-4 py-3" style={{ background: "#075e54" }}>
-                  <img
-                    src={chat.avatar}
-                    alt={chat.name}
-                    loading="lazy"
-                    className="w-9 h-9 rounded-full object-cover border-2 border-white/20"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-white text-sm font-semibold leading-tight">{chat.name}</p>
-                    <p className="text-white/60 text-[10px] leading-tight truncate">{chat.online}</p>
-                  </div>
-                  {/* dots */}
-                  <div className="flex flex-col gap-[3px] opacity-70">
-                    {[0,1,2].map(d => <div key={d} className="w-1 h-1 rounded-full bg-white" />)}
-                  </div>
-                </div>
+          <div className="grid md:grid-cols-3 gap-8 mb-14 justify-items-center">
 
-                {/* WA Chat background */}
-                <div
-                  className="px-3 py-4 flex flex-col gap-1.5 min-h-[200px]"
-                  style={{
-                    background: "#e5ddd5",
-                    backgroundImage: "url(\"data:image/svg+xml,%3Csvg width='300' height='300' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='300' height='300' fill='%23e5ddd5' opacity='0.95'/%3E%3C/svg%3E\")",
-                  }}
-                >
-                  {chat.messages.map((msg, j) => (
-                    <div key={j} className={`flex ${msg.from === "me" ? "justify-end" : "justify-start"}`}>
-                      <div
-                        className="relative max-w-[80%] px-3 py-1.5 rounded-lg text-[13px] leading-snug shadow-sm"
-                        style={{
-                          background: msg.from === "me" ? "#dcf8c6" : "#ffffff",
-                          borderRadius: msg.from === "me"
-                            ? "12px 2px 12px 12px"
-                            : "2px 12px 12px 12px",
-                        }}
-                      >
-                        <span className="text-gray-800">{msg.text}</span>
-                        <span className="inline-flex items-center gap-0.5 ml-2 float-right mt-1">
-                          <span className="text-[10px] text-gray-400">{msg.time}</span>
-                          {msg.from === "me" && (
-                            <svg width="14" height="9" viewBox="0 0 16 11" fill="none" className="ml-0.5">
-                              <path d="M1 5.5L5 9.5L11 1" stroke="#53bdeb" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                              <path d="M5 5.5L9 9.5L15 1" stroke="#53bdeb" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-                            </svg>
-                          )}
-                        </span>
-                      </div>
+            {/* ── SCREENSHOT 1 ── */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }} transition={{ delay: 0, duration: 0.5 }}
+              style={{ width: "100%", maxWidth: "300px", borderRadius: "14px", overflow: "hidden", boxShadow: "0 8px 40px rgba(0,0,0,0.55)", fontFamily: "Roboto, 'Helvetica Neue', sans-serif", userSelect: "none" }}
+            >
+              {/* status bar */}
+              <div style={{ background: "#075e54", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "5px 12px 3px" }}>
+                <span style={{ color: "#fff", fontSize: "11.5px", fontWeight: 700, letterSpacing: "-0.2px" }}>15:42</span>
+                <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                  <svg width="13" height="10" viewBox="0 0 13 10" fill="white"><rect x="0" y="6.5" width="2" height="3.5" rx="0.5"/><rect x="3" y="4.5" width="2" height="5.5" rx="0.5"/><rect x="6" y="2.5" width="2" height="7.5" rx="0.5"/><rect x="9" y="0.5" width="2" height="9.5" rx="0.5" opacity="0.4"/></svg>
+                  <svg width="13" height="10" viewBox="0 0 13 10" fill="none" stroke="white" strokeWidth="1.4"><path d="M1 3.5C3.5 1 9.5 1 12 3.5"/><path d="M2.5 5.5C4.5 3.5 8.5 3.5 10.5 5.5"/><path d="M4.5 7.5C5.5 6.5 7.5 6.5 8.5 7.5"/><circle cx="6.5" cy="9.5" r="0.7" fill="white"/></svg>
+                  <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.5" y="0.5" width="17" height="10" rx="2.5" stroke="rgba(255,255,255,0.5)" strokeWidth="1"/><rect x="1.5" y="1.5" width="14" height="8" rx="2" fill="white"/><path d="M19 3.5v4" stroke="rgba(255,255,255,0.6)" strokeWidth="1.5" strokeLinecap="round"/></svg>
+                </div>
+              </div>
+              {/* WA header */}
+              <div style={{ background: "#075e54", display: "flex", alignItems: "center", padding: "8px 10px 10px", gap: "9px" }}>
+                <svg width="10" height="17" viewBox="0 0 10 17" fill="none"><path d="M8.5 1.5L2 8.5L8.5 15.5" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&crop=face" alt="" style={{ width: 38, height: 38, borderRadius: "50%", objectFit: "cover" }} />
+                <div style={{ flex: 1 }}>
+                  <div style={{ color: "#fff", fontSize: "15px", fontWeight: 600, lineHeight: 1.2 }}>Juliana M.</div>
+                  <div style={{ color: "rgba(255,255,255,0.72)", fontSize: "11.5px" }}>online</div>
+                </div>
+                <div style={{ display: "flex", gap: "16px", opacity: 0.85 }}>
+                  <svg width="19" height="13" viewBox="0 0 19 13" fill="white"><rect x="0" y="1" width="12" height="11" rx="2"/><path d="M12 4L18 1.5v10L12 9V4z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+                  <svg width="4" height="16" viewBox="0 0 4 16" fill="white"><circle cx="2" cy="2" r="1.8"/><circle cx="2" cy="8" r="1.8"/><circle cx="2" cy="14" r="1.8"/></svg>
+                </div>
+              </div>
+              {/* chat bg */}
+              <div style={{ background: "#e5ddd5", padding: "10px 8px", display: "flex", flexDirection: "column", gap: "4px" }}>
+                {/* date pill */}
+                <div style={{ textAlign: "center", margin: "2px 0 6px" }}>
+                  <span style={{ background: "rgba(225,245,254,0.92)", borderRadius: "7px", padding: "3px 12px", fontSize: "11px", color: "#54656f", fontWeight: 500 }}>HOJE</span>
+                </div>
+                {/* msg recv */}
+                {[
+                  { text: "Oii", time: "15:38", sent: false },
+                  { text: "Comprei agora 😍", time: "15:38", sent: false },
+                  { text: "Onde acesso?", time: "15:39", sent: false },
+                ].map((m, j) => (
+                  <div key={j} style={{ display: "flex", justifyContent: "flex-start", marginBottom: "2px" }}>
+                    <div style={{ position: "relative", background: "#fff", borderRadius: "0 8px 8px 8px", padding: "5px 9px 16px", maxWidth: "80%", boxShadow: "0 1px 2px rgba(0,0,0,0.13)" }}>
+                      <div style={{ position: "absolute", left: "-7px", top: 0, width: 0, height: 0, borderStyle: "solid", borderWidth: "0 7px 7px 0", borderColor: "transparent #fff transparent transparent" }} />
+                      <span style={{ fontSize: "13.5px", color: "#111b21", lineHeight: 1.4 }}>{m.text}</span>
+                      <span style={{ position: "absolute", bottom: 4, right: 7, fontSize: "10px", color: "#667781", whiteSpace: "nowrap" }}>{m.time}</span>
                     </div>
-                  ))}
+                  </div>
+                ))}
+                {/* msg sent */}
+                <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "2px" }}>
+                  <div style={{ position: "relative", background: "#dcf8c6", borderRadius: "8px 0 8px 8px", padding: "5px 9px 16px", maxWidth: "80%", boxShadow: "0 1px 2px rgba(0,0,0,0.13)" }}>
+                    <div style={{ position: "absolute", right: "-7px", top: 0, width: 0, height: 0, borderStyle: "solid", borderWidth: "7px 0 0 7px", borderColor: "transparent transparent transparent #dcf8c6" }} />
+                    <span style={{ fontSize: "13.5px", color: "#111b21" }}>Te enviei no email ❤️</span>
+                    <span style={{ position: "absolute", bottom: 4, right: 7, display: "flex", alignItems: "center", gap: "2px" }}>
+                      <span style={{ fontSize: "10px", color: "#667781" }}>15:40</span>
+                      <svg width="15" height="9" viewBox="0 0 15 9" fill="none"><path d="M1 4.5L3.5 7L8 1" stroke="#53bdeb" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/><path d="M5 4.5L7.5 7L12 1" stroke="#53bdeb" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                    </span>
+                  </div>
                 </div>
+                {[
+                  { text: "Achei kkk", time: "15:41", sent: false },
+                  { text: "Já tô editando aqui", time: "15:41", sent: false },
+                  { text: "Muito fácil mexer", time: "15:42", sent: false },
+                ].map((m, j) => (
+                  <div key={j} style={{ display: "flex", justifyContent: "flex-start", marginBottom: "2px" }}>
+                    <div style={{ position: "relative", background: "#fff", borderRadius: "0 8px 8px 8px", padding: "5px 9px 16px", maxWidth: "80%", boxShadow: "0 1px 2px rgba(0,0,0,0.13)" }}>
+                      <div style={{ position: "absolute", left: "-7px", top: 0, width: 0, height: 0, borderStyle: "solid", borderWidth: "0 7px 7px 0", borderColor: "transparent #fff transparent transparent" }} />
+                      <span style={{ fontSize: "13.5px", color: "#111b21", lineHeight: 1.4 }}>{m.text}</span>
+                      <span style={{ position: "absolute", bottom: 4, right: 7, fontSize: "10px", color: "#667781", whiteSpace: "nowrap" }}>{m.time}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {/* input bar */}
+              <div style={{ background: "#f0f0f0", display: "flex", alignItems: "center", gap: "8px", padding: "6px 10px" }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#8696a0"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                <div style={{ flex: 1, background: "#fff", borderRadius: "20px", padding: "6px 14px", fontSize: "13px", color: "#aaa" }}>Mensagem</div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#8696a0"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1 1.93c-3.94-.49-7-3.85-7-7.93H2c0 4.97 3.54 9.09 8.25 9.87V22h3.5v-4.1C18.46 17.09 22 12.97 22 8h-2c0 4.08-3.06 7.44-7 7.93z"/></svg>
+              </div>
+            </motion.div>
 
-                {/* WA Input bar */}
-                <div className="flex items-center gap-2 px-3 py-2 bg-[#f0f0f0] border-t border-gray-200">
-                  <div className="flex-1 bg-white rounded-full px-4 py-1.5 text-[12px] text-gray-400">
-                    Mensagem
+            {/* ── SCREENSHOT 2 ── */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }} transition={{ delay: 0.12, duration: 0.5 }}
+              style={{ width: "100%", maxWidth: "300px", borderRadius: "14px", overflow: "hidden", boxShadow: "0 8px 40px rgba(0,0,0,0.55)", fontFamily: "Roboto, 'Helvetica Neue', sans-serif", userSelect: "none" }}
+            >
+              <div style={{ background: "#075e54", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "5px 12px 3px" }}>
+                <span style={{ color: "#fff", fontSize: "11.5px", fontWeight: 700, letterSpacing: "-0.2px" }}>09:17</span>
+                <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                  <svg width="13" height="10" viewBox="0 0 13 10" fill="white"><rect x="0" y="6.5" width="2" height="3.5" rx="0.5"/><rect x="3" y="4.5" width="2" height="5.5" rx="0.5"/><rect x="6" y="2.5" width="2" height="7.5" rx="0.5"/><rect x="9" y="0.5" width="2" height="9.5" rx="0.5"/></svg>
+                  <svg width="13" height="10" viewBox="0 0 13 10" fill="none" stroke="white" strokeWidth="1.4"><path d="M1 3.5C3.5 1 9.5 1 12 3.5"/><path d="M2.5 5.5C4.5 3.5 8.5 3.5 10.5 5.5"/><path d="M4.5 7.5C5.5 6.5 7.5 6.5 8.5 7.5"/><circle cx="6.5" cy="9.5" r="0.7" fill="white"/></svg>
+                  <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.5" y="0.5" width="17" height="10" rx="2.5" stroke="rgba(255,255,255,0.5)" strokeWidth="1"/><rect x="1.5" y="1.5" width="12" height="8" rx="2" fill="white"/><path d="M19 3.5v4" stroke="rgba(255,255,255,0.6)" strokeWidth="1.5" strokeLinecap="round"/></svg>
+                </div>
+              </div>
+              <div style={{ background: "#075e54", display: "flex", alignItems: "center", padding: "8px 10px 10px", gap: "9px" }}>
+                <svg width="10" height="17" viewBox="0 0 10 17" fill="none"><path d="M8.5 1.5L2 8.5L8.5 15.5" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=80&h=80&fit=crop&crop=face" alt="" style={{ width: 38, height: 38, borderRadius: "50%", objectFit: "cover" }} />
+                <div style={{ flex: 1 }}>
+                  <div style={{ color: "#fff", fontSize: "15px", fontWeight: 600, lineHeight: 1.2 }}>Camila S.</div>
+                  <div style={{ color: "rgba(255,255,255,0.72)", fontSize: "11.5px" }}>online</div>
+                </div>
+                <div style={{ display: "flex", gap: "16px", opacity: 0.85 }}>
+                  <svg width="19" height="13" viewBox="0 0 19 13" fill="white"><rect x="0" y="1" width="12" height="11" rx="2"/><path d="M12 4L18 1.5v10L12 9V4z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+                  <svg width="4" height="16" viewBox="0 0 4 16" fill="white"><circle cx="2" cy="2" r="1.8"/><circle cx="2" cy="8" r="1.8"/><circle cx="2" cy="14" r="1.8"/></svg>
+                </div>
+              </div>
+              <div style={{ background: "#e5ddd5", padding: "10px 8px", display: "flex", flexDirection: "column", gap: "4px" }}>
+                <div style={{ textAlign: "center", margin: "2px 0 6px" }}>
+                  <span style={{ background: "rgba(225,245,254,0.92)", borderRadius: "7px", padding: "3px 12px", fontSize: "11px", color: "#54656f", fontWeight: 500 }}>HOJE</span>
+                </div>
+                {[
+                  { text: "Meninaaa 😍", time: "09:10" },
+                  { text: "Amei essas apostilas", time: "09:10" },
+                  { text: "Já troquei minha capa toda kkk", time: "09:11" },
+                ].map((m, j) => (
+                  <div key={j} style={{ display: "flex", justifyContent: "flex-start", marginBottom: "2px" }}>
+                    <div style={{ position: "relative", background: "#fff", borderRadius: "0 8px 8px 8px", padding: "5px 9px 16px", maxWidth: "80%", boxShadow: "0 1px 2px rgba(0,0,0,0.13)" }}>
+                      <div style={{ position: "absolute", left: "-7px", top: 0, width: 0, height: 0, borderStyle: "solid", borderWidth: "0 7px 7px 0", borderColor: "transparent #fff transparent transparent" }} />
+                      <span style={{ fontSize: "13.5px", color: "#111b21", lineHeight: 1.4 }}>{m.text}</span>
+                      <span style={{ position: "absolute", bottom: 4, right: 7, fontSize: "10px", color: "#667781", whiteSpace: "nowrap" }}>{m.time}</span>
+                    </div>
                   </div>
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "#075e54" }}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
-                      <path d="M2 21l21-9L2 3v7l15 2-15 2z"/>
-                    </svg>
+                ))}
+                <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "2px" }}>
+                  <div style={{ position: "relative", background: "#dcf8c6", borderRadius: "8px 0 8px 8px", padding: "5px 9px 16px", maxWidth: "80%", boxShadow: "0 1px 2px rgba(0,0,0,0.13)" }}>
+                    <div style={{ position: "absolute", right: "-7px", top: 0, width: 0, height: 0, borderStyle: "solid", borderWidth: "7px 0 0 7px", borderColor: "transparent transparent transparent #dcf8c6" }} />
+                    <span style={{ fontSize: "13.5px", color: "#111b21" }}>Que bom ❤️</span>
+                    <span style={{ position: "absolute", bottom: 4, right: 7, display: "flex", alignItems: "center", gap: "2px" }}>
+                      <span style={{ fontSize: "10px", color: "#667781" }}>09:14</span>
+                      <svg width="15" height="9" viewBox="0 0 15 9" fill="none"><path d="M1 4.5L3.5 7L8 1" stroke="#53bdeb" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/><path d="M5 4.5L7.5 7L12 1" stroke="#53bdeb" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                    </span>
                   </div>
                 </div>
-              </motion.div>
-            ))}
+                <div style={{ display: "flex", justifyContent: "flex-start", marginBottom: "2px" }}>
+                  <div style={{ position: "relative", background: "#fff", borderRadius: "0 8px 8px 8px", padding: "5px 9px 16px", maxWidth: "80%", boxShadow: "0 1px 2px rgba(0,0,0,0.13)" }}>
+                    <div style={{ position: "absolute", left: "-7px", top: 0, width: 0, height: 0, borderStyle: "solid", borderWidth: "0 7px 7px 0", borderColor: "transparent #fff transparent transparent" }} />
+                    <span style={{ fontSize: "13.5px", color: "#111b21", lineHeight: 1.4 }}>Ficou muito mais profissional</span>
+                    <span style={{ position: "absolute", bottom: 4, right: 7, fontSize: "10px", color: "#667781", whiteSpace: "nowrap" }}>09:17</span>
+                  </div>
+                </div>
+              </div>
+              <div style={{ background: "#f0f0f0", display: "flex", alignItems: "center", gap: "8px", padding: "6px 10px" }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#8696a0"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                <div style={{ flex: 1, background: "#fff", borderRadius: "20px", padding: "6px 14px", fontSize: "13px", color: "#aaa" }}>Mensagem</div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#8696a0"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1 1.93c-3.94-.49-7-3.85-7-7.93H2c0 4.97 3.54 9.09 8.25 9.87V22h3.5v-4.1C18.46 17.09 22 12.97 22 8h-2c0 4.08-3.06 7.44-7 7.93z"/></svg>
+              </div>
+            </motion.div>
+
+            {/* ── SCREENSHOT 3 ── */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }} transition={{ delay: 0.24, duration: 0.5 }}
+              style={{ width: "100%", maxWidth: "300px", borderRadius: "14px", overflow: "hidden", boxShadow: "0 8px 40px rgba(0,0,0,0.55)", fontFamily: "Roboto, 'Helvetica Neue', sans-serif", userSelect: "none" }}
+            >
+              <div style={{ background: "#075e54", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "5px 12px 3px" }}>
+                <span style={{ color: "#fff", fontSize: "11.5px", fontWeight: 700, letterSpacing: "-0.2px" }}>18:55</span>
+                <div style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                  <svg width="13" height="10" viewBox="0 0 13 10" fill="white"><rect x="0" y="6.5" width="2" height="3.5" rx="0.5"/><rect x="3" y="4.5" width="2" height="5.5" rx="0.5"/><rect x="6" y="2.5" width="2" height="7.5" rx="0.5"/><rect x="9" y="0.5" width="2" height="9.5" rx="0.5" opacity="0.4"/></svg>
+                  <svg width="13" height="10" viewBox="0 0 13 10" fill="none" stroke="white" strokeWidth="1.4"><path d="M1 3.5C3.5 1 9.5 1 12 3.5"/><path d="M2.5 5.5C4.5 3.5 8.5 3.5 10.5 5.5"/><path d="M4.5 7.5C5.5 6.5 7.5 6.5 8.5 7.5"/><circle cx="6.5" cy="9.5" r="0.7" fill="white"/></svg>
+                  <svg width="22" height="11" viewBox="0 0 22 11" fill="none"><rect x="0.5" y="0.5" width="17" height="10" rx="2.5" stroke="rgba(255,255,255,0.5)" strokeWidth="1"/><rect x="1.5" y="1.5" width="9" height="8" rx="2" fill="white"/><path d="M19 3.5v4" stroke="rgba(255,255,255,0.6)" strokeWidth="1.5" strokeLinecap="round"/></svg>
+                </div>
+              </div>
+              <div style={{ background: "#075e54", display: "flex", alignItems: "center", padding: "8px 10px 10px", gap: "9px" }}>
+                <svg width="10" height="17" viewBox="0 0 10 17" fill="none"><path d="M8.5 1.5L2 8.5L8.5 15.5" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                <img src="https://images.unsplash.com/photo-1589156229687-496a31ad1d1f?w=80&h=80&fit=crop&crop=face" alt="" style={{ width: 38, height: 38, borderRadius: "50%", objectFit: "cover" }} />
+                <div style={{ flex: 1 }}>
+                  <div style={{ color: "#fff", fontSize: "15px", fontWeight: 600, lineHeight: 1.2 }}>Fernanda A.</div>
+                  <div style={{ color: "rgba(255,255,255,0.72)", fontSize: "11.5px" }}>visto por último às 18h</div>
+                </div>
+                <div style={{ display: "flex", gap: "16px", opacity: 0.85 }}>
+                  <svg width="19" height="13" viewBox="0 0 19 13" fill="white"><rect x="0" y="1" width="12" height="11" rx="2"/><path d="M12 4L18 1.5v10L12 9V4z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+                  <svg width="4" height="16" viewBox="0 0 4 16" fill="white"><circle cx="2" cy="2" r="1.8"/><circle cx="2" cy="8" r="1.8"/><circle cx="2" cy="14" r="1.8"/></svg>
+                </div>
+              </div>
+              <div style={{ background: "#e5ddd5", padding: "10px 8px", display: "flex", flexDirection: "column", gap: "4px" }}>
+                <div style={{ textAlign: "center", margin: "2px 0 6px" }}>
+                  <span style={{ background: "rgba(225,245,254,0.92)", borderRadius: "7px", padding: "3px 12px", fontSize: "11px", color: "#54656f", fontWeight: 500 }}>HOJE</span>
+                </div>
+                {[
+                  { text: "Achei que era complicado", time: "18:50" },
+                  { text: "Mas foi super rápido acessar", time: "18:51" },
+                  { text: "Já baixei tudo 😍", time: "18:51" },
+                  { text: "Valeu demais", time: "18:55" },
+                ].map((m, j) => (
+                  <div key={j} style={{ display: "flex", justifyContent: "flex-start", marginBottom: "2px" }}>
+                    <div style={{ position: "relative", background: "#fff", borderRadius: "0 8px 8px 8px", padding: "5px 9px 16px", maxWidth: "80%", boxShadow: "0 1px 2px rgba(0,0,0,0.13)" }}>
+                      <div style={{ position: "absolute", left: "-7px", top: 0, width: 0, height: 0, borderStyle: "solid", borderWidth: "0 7px 7px 0", borderColor: "transparent #fff transparent transparent" }} />
+                      <span style={{ fontSize: "13.5px", color: "#111b21", lineHeight: 1.4 }}>{m.text}</span>
+                      <span style={{ position: "absolute", bottom: 4, right: 7, fontSize: "10px", color: "#667781", whiteSpace: "nowrap" }}>{m.time}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div style={{ background: "#f0f0f0", display: "flex", alignItems: "center", gap: "8px", padding: "6px 10px" }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#8696a0"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                <div style={{ flex: 1, background: "#fff", borderRadius: "20px", padding: "6px 14px", fontSize: "13px", color: "#aaa" }}>Mensagem</div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#8696a0"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1 1.93c-3.94-.49-7-3.85-7-7.93H2c0 4.97 3.54 9.09 8.25 9.87V22h3.5v-4.1C18.46 17.09 22 12.97 22 8h-2c0 4.08-3.06 7.44-7 7.93z"/></svg>
+              </div>
+            </motion.div>
+
           </div>
 
           <div className="text-center">
